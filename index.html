@@ -72,22 +72,49 @@ button,input,select,textarea{font:inherit;color:inherit}
 .catalog-header{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:18px}
 .catalog-title{margin:0;font-size:1rem;font-weight:600;color:var(--text);letter-spacing:-.01em}
 .catalog-status{margin:0;font-size:.8125rem;color:var(--text-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.recent-strip{margin-bottom:18px;padding:12px 14px;border-radius:14px;border:1px solid rgba(52,211,153,.24);background:linear-gradient(135deg,rgba(16,185,129,.08),rgba(34,211,238,.05));display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px}
+.recent-strip[hidden]{display:none}
+.recent-label{display:inline-flex;align-items:center;gap:7px;font-size:.73rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#6ee7b7;white-space:nowrap;flex-shrink:0}
+.recent-dot{width:7px;height:7px;border-radius:999px;background:#34d399;box-shadow:0 0 0 3px rgba(52,211,153,.2),0 0 10px rgba(52,211,153,.8)}
+.recent-items{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;flex:1;min-width:0}
+.recent-chip{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 6px;min-height:30px;padding:5px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(9,9,11,.55);color:var(--text);font-size:.76rem;font-weight:500;text-align:left;cursor:pointer;max-width:100%;transition:border-color 150ms var(--ease),background 150ms var(--ease)}
+.recent-chip:hover{border-color:rgba(52,211,153,.45);background:rgba(20,20,25,.92)}
+.recent-chip-ver{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:.71rem;color:var(--accent-hover);font-weight:600}
+.recent-chip-date{color:var(--text-muted);font-size:.72rem}
+@media(max-width:639px){.recent-strip{flex-direction:column;align-items:stretch;gap:8px;padding:12px}.recent-items{flex-direction:column;align-items:stretch;gap:6px}.recent-chip{width:100%;padding:7px 10px;line-height:1.35}}
 .apps-grid{display:grid;grid-template-columns:1fr;gap:16px}
 @media(min-width:640px){.apps-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}}
 @media(min-width:1024px){.apps-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.apps-grid.count-1{grid-template-columns:minmax(0,560px)}.apps-grid.count-2{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.app-card{display:flex;flex-direction:column;gap:16px;padding:20px;border-radius:var(--radius-card);background:var(--surface);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--border);transition:transform 180ms var(--ease),border-color 180ms var(--ease),background 180ms var(--ease);min-width:0}
+.app-card{display:flex;flex-direction:column;gap:13px;padding:20px;border-radius:var(--radius-card);background:var(--surface);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--border);transition:transform 180ms var(--ease),border-color 180ms var(--ease),background 180ms var(--ease),box-shadow 180ms var(--ease);min-width:0}
+.app-card.is-updated{border-color:rgba(52,211,153,.24);box-shadow:0 0 0 1px rgba(52,211,153,.06),0 12px 32px -18px rgba(16,185,129,.4)}
 .app-card:hover{transform:translateY(-2px);background:var(--surface-hover);border-color:var(--border-accent)}
 .card-top{display:flex;align-items:flex-start;gap:14px;min-width:0}
 .app-icon{width:52px;height:52px;border-radius:14px;flex-shrink:0;display:grid;place-items:center;font-size:1.5rem;border:1px solid rgba(255,255,255,.12);background:var(--icon-bg,rgba(34,211,238,.12));color:var(--icon-fg,#67e8f9)}
 .app-icon svg{width:26px;height:26px}
 .card-heading{flex:1;min-width:0}
-.card-title-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.app-title-btn{margin:0;padding:0;border:0;background:transparent;color:var(--text);font-size:1.125rem;font-weight:700;letter-spacing:-.02em;line-height:1.25;text-align:left;cursor:pointer;transition:color 150ms var(--ease);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card-title-row{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.app-title-btn{margin:0;padding:0;border:0;background:transparent;color:var(--text);font-size:1.125rem;font-weight:700;letter-spacing:-.02em;line-height:1.25;text-align:left;cursor:pointer;transition:color 150ms var(--ease);word-break:break-word}
 .app-title-btn:hover{color:var(--accent-hover)}
-.version-badge{flex-shrink:0;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:.72rem;font-weight:600;font-variant-numeric:tabular-nums;padding:3px 8px;border-radius:6px;border:1px solid var(--border-strong);background:rgba(255,255,255,.04);color:var(--text-secondary);white-space:nowrap}
+.card-badges{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px}
+.updated-badge{display:inline-flex;align-items:center;gap:4px;font-size:.63rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 6px;border-radius:5px;border:1px solid rgba(52,211,153,.45);background:rgba(16,185,129,.15);color:#6ee7b7;box-shadow:0 0 12px rgba(16,185,129,.28);white-space:nowrap}
+.version-badge{flex-shrink:0;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:.7rem;font-weight:600;font-variant-numeric:tabular-nums;padding:2px 7px;border-radius:5px;border:1px solid var(--border-strong);background:rgba(255,255,255,.04);color:var(--text-secondary);white-space:nowrap}
 .version-badge.is-live{border-color:rgba(34,211,238,.3);background:rgba(34,211,238,.09);color:var(--accent-hover)}
-.card-category{margin:4px 0 0;font-size:.8125rem;color:var(--text-muted);font-variant-numeric:tabular-nums}
+.card-category{margin:3px 0 0;font-size:.8125rem;color:var(--text-muted);font-variant-numeric:tabular-nums}
 .app-desc{margin:0;font-size:.9375rem;line-height:1.5;color:var(--text-secondary)}
+.version-meta{margin:-4px 0 0;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:.74rem;line-height:1.4;color:#cbd5e1;font-variant-numeric:tabular-nums;display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+.version-meta-dot{color:rgba(255,255,255,.28)}
+.version-meta-time{font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--text-muted);font-size:.75rem}
+.version-meta-time.is-recent{color:#6ee7b7;font-weight:500}
+.whats-new{border:1px solid rgba(255,255,255,.07);border-radius:10px;background:rgba(255,255,255,.025);overflow:hidden}
+.whats-new-summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;font-size:.75rem;font-weight:600;color:var(--accent-hover);cursor:pointer;user-select:none;transition:background 150ms var(--ease)}
+.whats-new-summary::-webkit-details-marker{display:none}
+.whats-new-summary:hover{background:rgba(34,211,238,.06)}
+.whats-new-chevron{width:14px;height:14px;flex-shrink:0;transition:transform 180ms var(--ease)}
+.whats-new[open] .whats-new-chevron{transform:rotate(180deg)}
+.whats-new-body{padding:8px 10px 9px;border-top:1px solid rgba(255,255,255,.06);font-size:.78rem;line-height:1.45;color:var(--text-secondary);white-space:pre-line;word-break:break-word}
+.whats-new-preview{margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.whats-new-more{margin-top:5px;padding:0;border:0;background:transparent;color:var(--accent);font-size:.73rem;font-weight:600;cursor:pointer}
+.whats-new-more:hover{color:var(--accent-hover);text-decoration:underline}
 .features-row{display:flex;flex-wrap:wrap;gap:6px}
 .feature-chip{display:inline-flex;align-items:center;padding:4px 8px;border-radius:7px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.06);color:#d4d4d8;font-size:.73rem;font-weight:500;line-height:1.25}
 .feature-more{display:inline-flex;align-items:center;padding:4px 7px;border-radius:7px;border:1px solid transparent;background:transparent;color:var(--accent);font-size:.73rem;font-weight:600;cursor:pointer;transition:background 150ms var(--ease),color 150ms var(--ease)}
@@ -233,6 +260,7 @@ button,input,select,textarea{font:inherit;color:inherit}
           <h2 id="catalog-heading" class="catalog-title">App Directory</h2>
           <p id="catalogStatus" class="catalog-status" aria-live="polite"></p>
         </div>
+        <div id="recentUpdatesStrip" class="recent-strip" aria-label="Recently updated apps" hidden></div>
         <div id="appsGrid" class="apps-grid is-default" data-testid="apps-grid"></div>
         <div id="emptyState" class="empty-state" hidden>
           <h3>No matching apps found</h3>
@@ -307,8 +335,9 @@ button,input,select,textarea{font:inherit;color:inherit}
 const GITHUB_OWNER = "danishali59397-prog";
 const GITHUB_APK_PREFIX = "https://github.com/danishali59397-prog/";
 const GITHUB_API_REPOS = "https://api.github.com/users/danishali59397-prog/repos?sort=updated&per_page=30";
-const SYNC_CACHE_KEY = "dth_github_sync_v1";
+const SYNC_CACHE_KEY = "dth_github_sync_v2";
 const SYNC_TTL_MS = 10 * 60 * 1000;
+const RECENT_UPDATE_MS = 7 * 24 * 60 * 60 * 1000;
 const SKIP_REPOS = new Set(["danish-tech-hub"]);
 
 const BASE_CATEGORIES = ["All", "Media", "Tools", "Social"];
@@ -324,7 +353,7 @@ let APPS = [
     "description": "",
     "category": "Media",
     "icon": "cinema",
-    "version": "Latest",
+    "version": "Release",
     "size": "",
     "updatedAt": "",
     "features": ["E2E Encrypted Sync", "YouTube & Local Movies", "4GB/64GB Turbo Lite"],
@@ -338,7 +367,7 @@ let APPS = [
     "description": "",
     "category": "Tools",
     "icon": "files",
-    "version": "Latest",
+    "version": "Release",
     "size": "",
     "updatedAt": "",
     "features": ["Status Saver", "Offline Deleted Messages", "PDF Studio", "AES-256 Vault"],
@@ -423,7 +452,8 @@ const UI_SHAPES = {
   check: [["polyline", { points: "20 6 9 17 4 12" }]],
   close: [["line", { x1: 18, y1: 6, x2: 6, y2: 18 }], ["line", { x1: 6, y1: 6, x2: 18, y2: 18 }]],
   plus: [["line", { x1: 12, y1: 5, x2: 12, y2: 19 }], ["line", { x1: 5, y1: 12, x2: 19, y2: 12 }]],
-  copy: [["rect", { x: 9, y: 9, width: 13, height: 13, rx: 2 }], ["path", { d: "M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" }]]
+  copy: [["rect", { x: 9, y: 9, width: 13, height: 13, rx: 2 }], ["path", { d: "M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" }]],
+  chevron: [["polyline", { points: "6 9 12 15 18 9" }]]
 };
 
 /* Strict URL validation: allow ONLY valid https:// URLs or exact "#" placeholder */
@@ -487,8 +517,124 @@ function formatShortDate(iso) {
   try {
     return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
   } catch (_) {
-    return iso.slice(0, 10);
+    return String(iso).slice(0, 10);
   }
+}
+
+function parseTimestampMs(iso) {
+  if (!iso || typeof iso !== "string") return 0;
+  const ms = Date.parse(iso);
+  return Number.isFinite(ms) ? ms : 0;
+}
+
+function formatDateBuildTag(iso) {
+  const ms = parseTimestampMs(iso);
+  if (!ms) return "";
+  const d = new Date(ms);
+  const y = d.getUTCFullYear();
+  const m = String(d.getUTCMonth() + 1).padStart(2, "0");
+  const day = String(d.getUTCDate()).padStart(2, "0");
+  return `Build ${y}.${m}.${day}`;
+}
+
+function formatRelativeTime(iso, nowMs) {
+  const ts = parseTimestampMs(iso);
+  if (!ts) return "";
+  const now = typeof nowMs === "number" ? nowMs : Date.now();
+  const diffSec = Math.round((now - ts) / 1000);
+  if (diffSec < 60) return "Just now";
+  const diffMin = Math.floor(diffSec / 60);
+  if (diffMin < 60) return `${diffMin}m ago`;
+  const diffHr = Math.floor(diffMin / 60);
+  if (diffHr < 24) return `${diffHr}h ago`;
+  const diffDays = Math.floor(diffHr / 24);
+  if (diffDays === 1) return "1d ago";
+  if (diffDays < 30) return `${diffDays}d ago`;
+  return formatShortDate(iso);
+}
+
+function isRecentlyUpdated(iso, nowMs) {
+  const ts = parseTimestampMs(iso);
+  if (!ts) return false;
+  const now = typeof nowMs === "number" ? nowMs : Date.now();
+  const diff = now - ts;
+  return diff >= -3600000 && diff <= RECENT_UPDATE_MS;
+}
+
+function isGenericVersionTag(val) {
+  const s = String(val || "").trim();
+  if (!s) return true;
+  return /^(latest|release|stable|nightly|current|main|master|app|apk|beta)$/i.test(s);
+}
+
+function extractVersionToken(text) {
+  const s = String(text || "");
+  if (!s) return "";
+  const match = s.match(/(?:^|[^A-Za-z0-9.])(v?\d+\.\d+(?:\.\d+)?(?:-[A-Za-z0-9.]+)?)(?=$|[^A-Za-z0-9.])/i);
+  if (!match) return "";
+  const token = match[1];
+  return /^[vV]/.test(token) ? `v${token.slice(1)}` : `v${token}`;
+}
+
+function extractReleaseVersion(release, apkName, updatedIso) {
+  const tag = String((release && release.tag_name) || "").trim();
+  if (!isGenericVersionTag(tag)) return tag.slice(0, 24);
+  const fromName = extractVersionToken(release && release.name);
+  if (fromName) return fromName.slice(0, 24);
+  const fromAsset = extractVersionToken(String(apkName || "").replace(/\.apk$/i, ""));
+  if (fromAsset) return fromAsset.slice(0, 24);
+  const body = String((release && release.body) || "");
+  const fromBody = extractVersionToken(body);
+  if (fromBody) return fromBody.slice(0, 24);
+  const buildMatch = body.match(/\bbuild\s*#?\s*(\d{1,6})\b/i);
+  if (buildMatch) return `Build #${buildMatch[1]}`;
+  const codeMatch = body.match(/\bversionCode[:=\s]+(\d{1,8})\b/i);
+  if (codeMatch) return `Build ${codeMatch[1]}`;
+  const dateBuild = formatDateBuildTag(updatedIso);
+  if (dateBuild) return dateBuild;
+  return "Release";
+}
+
+function cleanReleaseNotes(raw) {
+  const text = String(raw || "")
+    .replace(/<!--[\s\S]*?-->/g, "")
+    .replace(/\r\n?/g, "\n")
+    .replace(/\*\*(.*?)\*\*/g, "$1")
+    .replace(/`([^`]+)`/g, "$1")
+    .replace(/^\s*[-*]\s+/gm, "• ")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+  return text.slice(0, 1000);
+}
+
+function pickNewestTimestamp(release, apk, repo) {
+  const releaseDates = [
+    release && release.published_at,
+    apk && apk.updatedAt,
+    release && release.updated_at,
+    release && release.created_at
+  ].filter(Boolean);
+  const pool = releaseDates.length > 0 ? releaseDates : [repo && repo.updated_at].filter(Boolean);
+  let bestIso = "";
+  let bestMs = 0;
+  for (const iso of pool) {
+    const ms = parseTimestampMs(iso);
+    if (ms > bestMs) {
+      bestMs = ms;
+      bestIso = String(iso);
+    }
+  }
+  return bestIso;
+}
+
+function sortAppsByRecent(apps) {
+  return apps
+    .map((app, index) => ({ app, index, ts: parseTimestampMs(app.updatedAtIso) }))
+    .sort((a, b) => {
+      if (a.ts !== b.ts) return b.ts - a.ts;
+      return a.index - b.index;
+    })
+    .map((entry) => entry.app);
 }
 
 function formatRepoDisplayName(repoName) {
@@ -531,7 +677,8 @@ function pickApkAsset(release) {
       return {
         url: asset.browser_download_url.trim(),
         size: formatBytesToMb(asset.size),
-        name: asset.name
+        name: asset.name,
+        updatedAt: typeof asset.updated_at === "string" ? asset.updated_at : ""
       };
     }
   }
@@ -559,9 +706,10 @@ function mergeGithubReleases(baseApps, entries) {
     const apk = pickApkAsset(release);
     if (!apk) continue;
 
-    const version = String((release && release.tag_name) || "").trim() || "Latest";
-    const updatedAt = formatShortDate((release && (release.published_at || release.created_at)) || repo.updated_at);
-    const notes = String((release && release.body) || "").trim().slice(0, 1000);
+    const updatedAtIso = pickNewestTimestamp(release, apk, repo);
+    const updatedAt = formatShortDate(updatedAtIso);
+    const version = extractReleaseVersion(release, apk.name, updatedAtIso);
+    const notes = cleanReleaseNotes(release && release.body);
 
     if (matchedKeys.has(repoKey)) {
       const idx = matchedKeys.get(repoKey);
@@ -572,6 +720,7 @@ function mergeGithubReleases(baseApps, entries) {
         version,
         size: apk.size || current.size || "",
         updatedAt: updatedAt || current.updatedAt || "",
+        updatedAtIso: updatedAtIso || current.updatedAtIso || "",
         description: notes || current.description || "",
         downloadUrl: apk.url,
         synced: true
@@ -591,6 +740,7 @@ function mergeGithubReleases(baseApps, entries) {
         version,
         size: apk.size,
         updatedAt,
+        updatedAtIso,
         features: extractFeaturesFromRepo(repo),
         downloadUrl: apk.url,
         autoAdded: true,
@@ -601,7 +751,7 @@ function mergeGithubReleases(baseApps, entries) {
     }
   }
 
-  return merged;
+  return sortAppsByRecent(merged);
 }
 
 function sanitizeCachedApps(rawApps) {
@@ -612,24 +762,28 @@ function sanitizeCachedApps(rawApps) {
     const urlCheck = validateDownloadUrl(item.downloadUrl);
     if (!urlCheck.ok) continue;
     const safeUrl = urlCheck.isPlaceholder ? "#" : (item.autoAdded || item.synced ? (isTrustedGithubApkUrl(urlCheck.value) ? urlCheck.value : "#") : urlCheck.value);
+    const updatedAtIso = typeof item.updatedAtIso === "string" && parseTimestampMs(item.updatedAtIso) > 0 ? item.updatedAtIso.slice(0, 40) : "";
+    const rawVer = String(item.version || (safeUrl === "#" ? "Soon" : "Release")).trim().slice(0, 24);
+    const safeVer = isGenericVersionTag(rawVer) ? (safeUrl === "#" ? "Soon" : (formatDateBuildTag(updatedAtIso) || "Release")) : rawVer;
     clean.push({
       id: slugifyId(item.id || item.name, clean.map((a) => a.id)),
       repo: typeof item.repo === "string" ? item.repo.slice(0, 100) : "",
       name: item.name.trim().slice(0, 60),
       tagline: String(item.tagline || "").trim().slice(0, 120) || "Custom Android app by Danish.",
-      description: String(item.description || "").trim().slice(0, 1000),
+      description: cleanReleaseNotes(item.description),
       category: APP_CATEGORIES.includes(item.category) ? item.category : "Tools",
       icon: typeof item.icon === "string" && item.icon.trim() ? item.icon.trim().slice(0, 16) : "files",
-      version: String(item.version || (safeUrl === "#" ? "Soon" : "Latest")).trim().slice(0, 24),
+      version: safeVer,
       size: String(item.size || "").trim().slice(0, 20),
       updatedAt: String(item.updatedAt || "").trim().slice(0, 24),
+      updatedAtIso,
       features: Array.isArray(item.features) ? item.features.map((f) => String(f || "").trim()).filter(Boolean).slice(0, 6) : [],
       downloadUrl: safeUrl,
       autoAdded: Boolean(item.autoAdded),
       synced: Boolean(item.synced)
     });
   }
-  return clean.length > 0 ? clean : null;
+  return clean.length > 0 ? sortAppsByRecent(clean) : null;
 }
 
 function getVisibleCategories(apps) {
@@ -731,6 +885,7 @@ const el = {
   searchInput: document.getElementById("searchInput"),
   searchClear: document.getElementById("searchClearBtn"),
   filterBar: document.getElementById("filterBar"),
+  recentStrip: document.getElementById("recentUpdatesStrip"),
   appsGrid: document.getElementById("appsGrid"),
   catalogStatus: document.getElementById("catalogStatus"),
   emptyState: document.getElementById("emptyState"),
@@ -902,20 +1057,82 @@ function buildDownloadControl(app) {
   return btn;
 }
 
+function renderRecentUpdates() {
+  if (!el.recentStrip) return;
+  const recent = sortAppsByRecent(APPS.filter((app) => Boolean(app.updatedAtIso))).slice(0, 3);
+  if (recent.length === 0) {
+    el.recentStrip.replaceChildren();
+    el.recentStrip.hidden = true;
+    return;
+  }
+  const label = makeEl("span", { class: "recent-label" });
+  label.append(makeEl("span", { class: "recent-dot", "aria-hidden": "true" }), document.createTextNode("Recently Updated"));
+
+  const itemsWrap = makeEl("div", { class: "recent-items" });
+  recent.forEach((app, idx) => {
+    const btn = makeEl("button", {
+      type: "button",
+      class: "recent-chip",
+      "data-action": "details",
+      "data-id": app.id,
+      "aria-label": `${app.name} ${app.version} updated ${app.updatedAt || formatRelativeTime(app.updatedAtIso)}`
+    });
+    const prefix = idx === 0 ? "Latest Update: " : "";
+    const dateLabel = app.updatedAt || formatRelativeTime(app.updatedAtIso);
+    btn.append(
+      document.createTextNode(`${prefix}${app.name} `),
+      makeEl("span", { class: "recent-chip-ver" }, app.version),
+      dateLabel ? makeEl("span", { class: "recent-chip-date" }, `— ${dateLabel}`) : document.createTextNode("")
+    );
+    itemsWrap.appendChild(btn);
+  });
+
+  el.recentStrip.replaceChildren(label, itemsWrap);
+  el.recentStrip.hidden = false;
+}
+
 function buildAppCard(app) {
   const live = isLiveDownload(app.downloadUrl);
-  const card = makeEl("article", { class: "app-card", id: `app-${app.id}`, "data-testid": "app-card" });
+  const recent = isRecentlyUpdated(app.updatedAtIso);
+  const displayVersion = app.version && !isGenericVersionTag(app.version) ? app.version : (formatDateBuildTag(app.updatedAtIso) || (live ? "Release" : "Soon"));
+  const card = makeEl("article", { class: `app-card${recent ? " is-updated" : ""}`, id: `app-${app.id}`, "data-testid": "app-card" });
 
   const top = makeEl("div", { class: "card-top" });
   const heading = makeEl("div", { class: "card-heading" });
   const titleRow = makeEl("div", { class: "card-title-row" });
-  titleRow.append(
-    makeEl("button", { type: "button", class: "app-title-btn", "data-action": "details", "data-id": app.id }, app.name),
-    makeEl("span", { class: `version-badge${live ? " is-live" : ""}` }, app.version || (live ? "Latest" : "Soon"))
-  );
+  titleRow.appendChild(makeEl("button", { type: "button", class: "app-title-btn", "data-action": "details", "data-id": app.id }, app.name));
+  const badges = makeEl("div", { class: "card-badges" });
+  if (recent) badges.appendChild(makeEl("span", { class: "updated-badge" }, "Updated"));
+  badges.appendChild(makeEl("span", { class: `version-badge${live ? " is-live" : ""}` }, displayVersion));
   const metaText = app.size ? `${app.category} · ${app.size}` : app.category;
-  heading.append(titleRow, makeEl("p", { class: "card-category" }, metaText));
+  heading.append(titleRow, makeEl("p", { class: "card-category" }, metaText), badges);
   top.append(makeIconBadge(app.icon, app.name), heading);
+
+  const versionMeta = makeEl("p", { class: "version-meta" });
+  versionMeta.appendChild(makeEl("span", null, `Version: ${displayVersion}`));
+  const relTime = formatRelativeTime(app.updatedAtIso);
+  const datePart = relTime || app.updatedAt;
+  if (datePart) {
+    versionMeta.append(
+      makeEl("span", { class: "version-meta-dot", "aria-hidden": "true" }, "•"),
+      makeEl("span", { class: `version-meta-time${recent ? " is-recent" : ""}` }, `Updated ${datePart}`)
+    );
+  }
+
+  const nodes = [top, makeEl("p", { class: "app-desc" }, app.tagline), versionMeta];
+
+  if (app.description) {
+    const details = makeEl("details", { class: "whats-new" });
+    const summary = makeEl("summary", { class: "whats-new-summary" });
+    summary.append(makeEl("span", null, "What's New"), makeSvg(UI_SHAPES.chevron, "whats-new-chevron", 14, 2.2));
+    const body = makeEl("div", { class: "whats-new-body" });
+    body.appendChild(makeEl("p", { class: "whats-new-preview" }, app.description));
+    if (app.description.length > 140 || app.description.split("\n").length > 3) {
+      body.appendChild(makeEl("button", { type: "button", class: "whats-new-more", "data-action": "details", "data-id": app.id }, "Read full notes"));
+    }
+    details.append(summary, body);
+    nodes.push(details);
+  }
 
   const featuresRow = makeEl("div", { class: "features-row", "aria-label": "Key features" });
   const features = Array.isArray(app.features) ? app.features : [];
@@ -932,6 +1149,7 @@ function buildAppCard(app) {
       "aria-label": `Show ${extraCount} more ${extraCount === 1 ? "feature" : "features"} for ${app.name}`
     }, `+${extraCount} more`));
   }
+  nodes.push(featuresRow);
 
   const actions = makeEl("div", { class: "card-actions" });
   const shareBtn = makeEl("button", {
@@ -943,12 +1161,14 @@ function buildAppCard(app) {
   });
   shareBtn.append(makeSvg(UI_SHAPES.share, "btn-icon", null, 2), makeEl("span", null, "Share"));
   actions.append(buildDownloadControl(app), shareBtn);
+  nodes.push(actions);
 
-  card.append(top, makeEl("p", { class: "app-desc" }, app.tagline), featuresRow, actions);
+  card.append(...nodes);
   return card;
 }
 
 function renderApps() {
+  renderRecentUpdates();
   const filtered = filterApps(APPS, state.category, state.query);
   const isDefaultView = state.category === "All" && state.query.trim() === "";
   el.searchClear.hidden = state.query.length === 0;
@@ -978,12 +1198,15 @@ function renderApps() {
 
 function openDetailsModal(app) {
   const live = isLiveDownload(app.downloadUrl);
+  const displayVersion = app.version && !isGenericVersionTag(app.version) ? app.version : (formatDateBuildTag(app.updatedAtIso) || (live ? "Release" : "Soon"));
   const header = makeEl("div", { class: "dialog-header" });
   const left = makeEl("div", { class: "card-top" });
   const titleWrap = makeEl("div");
-  const subParts = [app.category, app.version || (live ? "Latest" : "Soon")];
+  const subParts = [app.category, displayVersion];
   if (app.size) subParts.push(app.size);
-  if (app.updatedAt) subParts.push(`Updated ${app.updatedAt}`);
+  const rel = formatRelativeTime(app.updatedAtIso);
+  if (app.updatedAt) subParts.push(`Updated ${app.updatedAt}${rel && rel !== app.updatedAt ? ` (${rel})` : ""}`);
+  else if (rel) subParts.push(`Updated ${rel}`);
   titleWrap.append(
     makeEl("h2", { id: "dialogTitle", class: "dialog-title" }, app.name),
     makeEl("p", { class: "card-category" }, subParts.join(" · "))
@@ -1040,7 +1263,7 @@ async function exportUpdatedHtml() {
   }
   if (!source || !source.includes("/* __APPS_DATA_START__ */")) {
     const clone = document.documentElement.cloneNode(true);
-    for (const id of ["appsGrid", "filterBar", "dialogContent", "ownerContent"]) {
+    for (const id of ["appsGrid", "filterBar", "recentUpdatesStrip", "dialogContent", "ownerContent"]) {
       const target = clone.querySelector(`#${id}`);
       if (target) target.replaceChildren();
     }
@@ -1247,9 +1470,10 @@ function buildOwnerForm() {
       description: descIn.value.trim(),
       category,
       icon: iconIn.value.trim() || "📱",
-      version: versionIn.value.trim() || (urlCheck.isPlaceholder ? "Soon" : "Latest"),
+      version: versionIn.value.trim() || (urlCheck.isPlaceholder ? "Soon" : "Release"),
       size: sizeIn.value.trim(),
       updatedAt: existing ? (existing.updatedAt || "") : "",
+      updatedAtIso: existing ? (existing.updatedAtIso || "") : "",
       features: parseFeaturesInput(featIn.value),
       downloadUrl: urlCheck.value
     };
@@ -1338,6 +1562,13 @@ el.shareStore.addEventListener("click", () => {
     /* ignore */
   }
   handleShare("Danish Tech Hub", "Fast, lightweight, and privacy-first custom Android apps by Danish.", shareHref);
+});
+
+el.recentStrip.addEventListener("click", (event) => {
+  const target = event.target.closest("[data-action='details']");
+  if (!target) return;
+  const app = APPS.find((item) => item.id === target.dataset.id);
+  if (app) openDetailsModal(app);
 });
 
 el.appsGrid.addEventListener("click", (event) => {

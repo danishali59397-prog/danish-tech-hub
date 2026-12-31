@@ -37,6 +37,12 @@ globalThis.__store = {
   safeSerializeJson,
   replaceAppsBlock,
   parseFeaturesInput,
+  extractReleaseVersion,
+  isGenericVersionTag,
+  formatRelativeTime,
+  isRecentlyUpdated,
+  cleanReleaseNotes,
+  sortAppsByRecent,
 };`;
 
   const sandbox: Record<string, unknown> = { URL, Set, Map, Date };
@@ -77,6 +83,12 @@ globalThis.__store = {
     safeSerializeJson: (data: unknown) => string;
     replaceAppsBlock: (htmlSource: string, apps: unknown[]) => string;
     parseFeaturesInput: (raw: string) => string[];
+    extractReleaseVersion: (release: Record<string, unknown> | null, apkName: string, updatedIso: string) => string;
+    isGenericVersionTag: (val: unknown) => boolean;
+    formatRelativeTime: (iso: string, nowMs?: number) => string;
+    isRecentlyUpdated: (iso: string, nowMs?: number) => boolean;
+    cleanReleaseNotes: (raw: unknown) => string;
+    sortAppsByRecent: (apps: Array<Record<string, unknown>>) => Array<Record<string, unknown>>;
   };
 }
 
@@ -249,12 +261,62 @@ test('mergeGithubReleases updates existing apps, skips unsafe/fork/site repos, a
 
   // Tampered cache test
   const clean = sanitizeCachedApps([
-    { name: 'Tampered', downloadUrl: 'https://evil.example.com/bad.apk', autoAdded: true, synced: true },
+    { name: 'Tampered', downloadUrl: 'https://evil.example.com/bad.apk', version: 'latest', updatedAtIso: '2026-12-30T10:00:00Z', autoAdded: true, synced: true },
     { name: 'JS Link', downloadUrl: 'javascript:alert(1)' },
   ]);
   assert.ok(clean);
   assert.equal(clean.length, 1);
   assert.equal(clean[0].downloadUrl, '#');
+  assert.equal(clean[0].version, 'Soon');
+});
+
+test('extractReleaseVersion, relative time, 7-day UPDATED window, and release notes cleaner never fall back to generic latest', () => {
+  const { extractReleaseVersion, isGenericVersionTag, formatRelativeTime, isRecentlyUpdated, cleanReleaseNotes, sortAppsByRecent } = loadStoreLogic();
+
+  assert.equal(isGenericVersionTag('latest'), true);
+  assert.equal(isGenericVersionTag('Latest'), true);
+  assert.equal(isGenericVersionTag('v1.4.2'), false);
+
+  assert.equal(
+    extractReleaseVersion({ tag_name: 'latest', name: 'CineSilk Player v1.0.106 (Latest)', body: '' }, 'CineSilkPlayer.apk', '2026-12-29T19:12:04Z'),
+    'v1.0.106'
+  );
+  assert.equal(
+    extractReleaseVersion({ tag_name: 'latest', name: 'Velocity Browser v2.0.14', body: '' }, 'app-debug.apk', '2026-12-29T17:06:32Z'),
+    'v2.0.14'
+  );
+  assert.equal(
+    extractReleaseVersion({ tag_name: 'latest', name: 'MyApp Latest', body: '' }, 'MyApp-v1.4.2.apk', '2026-12-30T00:00:00Z'),
+    'v1.4.2'
+  );
+  assert.equal(
+    extractReleaseVersion({ tag_name: 'latest', name: 'CineSync Latest Release', body: 'Automated signed build #9 of CineSync.' }, 'CineSync.apk', '2026-12-31T16:57:49Z'),
+    'Build #9'
+  );
+  assert.equal(
+    extractReleaseVersion({ tag_name: 'latest', name: 'OmniFiles Latest Release', body: '' }, 'OmniFiles.apk', '2026-12-31T12:52:22Z'),
+    'Build 2026.12.31'
+  );
+
+  const nowMs = Date.parse('2026-12-31T17:00:00Z');
+  assert.equal(formatRelativeTime('2026-12-31T16:59:30Z', nowMs), 'Just now');
+  assert.equal(formatRelativeTime('2026-12-31T15:00:00Z', nowMs), '2h ago');
+  assert.equal(formatRelativeTime('2026-12-29T17:00:00Z', nowMs), '2d ago');
+
+  assert.equal(isRecentlyUpdated('2026-12-28T17:00:00Z', nowMs), true);
+  assert.equal(isRecentlyUpdated('2026-12-20T17:00:00Z', nowMs), false);
+
+  const cleaned = cleanReleaseNotes('<!-- versionCode:114 -->\nAutomated **signed** build from `abc123`.\n- Faster startup\n\n\n- Bug fixes');
+  assert.equal(cleaned.includes('versionCode'), false);
+  assert.equal(cleaned.includes('**'), false);
+  assert.equal(cleaned.includes('• Faster startup'), true);
+
+  const sorted = sortAppsByRecent([
+    { name: 'Older', updatedAtIso: '2026-12-20T00:00:00Z' },
+    { name: 'Newest', updatedAtIso: '2026-12-31T12:00:00Z' },
+    { name: 'None', updatedAtIso: '' },
+  ]);
+  assert.deepEqual(Array.from(sorted.map((a) => a.name)), ['Newest', 'Older', 'None']);
 });
 
 test('safeSerializeJson prevents script-tag breakout on export', () => {
