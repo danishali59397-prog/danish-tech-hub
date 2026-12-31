@@ -1,0 +1,148 @@
+{
+  "generatedAt": "2026-12-31T17:23:41.226Z",
+  "owner": "danishali59397-prog",
+  "apps": [
+    {
+      "id": "cinesync",
+      "repo": "CineSync",
+      "name": "CineSync",
+      "tagline": "Watch Together Cinema App",
+      "description": "Automated signed build #9 of CineSync.\nSHA-256 verified inside the app before installation.",
+      "category": "Media",
+      "icon": "cinema",
+      "version": "Build #9",
+      "size": "25 MB",
+      "updatedAt": "Dec 31, 2026",
+      "updatedAtIso": "2026-12-31T16:57:49Z",
+      "features": [
+        "E2E Encrypted Sync",
+        "YouTube & Local Movies",
+        "4GB/64GB Turbo Lite"
+      ],
+      "downloadUrl": "https://github.com/danishali59397-prog/CineSync/releases/download/latest/CineSync.apk",
+      "synced": true
+    },
+    {
+      "id": "omnifiles",
+      "repo": "OmniFiles",
+      "name": "OmniFiles",
+      "tagline": "Smart File Manager & WhatsApp Suite",
+      "description": "",
+      "category": "Tools",
+      "icon": "files",
+      "version": "Build 2026.12.31",
+      "size": "22 MB",
+      "updatedAt": "Dec 31, 2026",
+      "updatedAtIso": "2026-12-31T12:52:22Z",
+      "features": [
+        "Status Saver",
+        "Offline Deleted Messages",
+        "PDF Studio",
+        "AES-256 Vault"
+      ],
+      "downloadUrl": "https://github.com/danishali59397-prog/OmniFiles/releases/download/latest/OmniFiles.apk",
+      "synced": true
+    },
+    {
+      "id": "cinesilk-player",
+      "repo": "CineSilkPlayer",
+      "name": "CineSilk Player",
+      "tagline": "Lightweight HD Video Player",
+      "description": "Automated signed build of CineSilk Player from commit fbe342fe452300b98c42dd08f24f10b2d91c090d.\n• Permanent consistent signing for seamless in-place updates (keeps vault, presets & resume history)\n• In-app GitHub Releases auto-updater (version.json + CineSilkPlayer.apk)\n• Real-time Silk Audio Engine, Spatializer, Bluetooth Sync Wizard & Ambient Knock Alert\n• Dual subtitles, Live Dialogue Finder, OLED Ambilight, Pocket Audio, Storyboard, CineBeam Wi-Fi TV Server, Lossless Scene Clipper & Native Chapters",
+      "category": "Media",
+      "icon": "player",
+      "version": "v1.0.106",
+      "size": "28 MB",
+      "updatedAt": "Dec 29, 2026",
+      "updatedAtIso": "2026-12-29T19:12:05Z",
+      "features": [
+        "Smooth HD Playback",
+        "Gesture Controls",
+        "Low-RAM Engine"
+      ],
+      "downloadUrl": "https://github.com/danishali59397-prog/CineSilkPlayer/releases/download/latest/CineSilkPlayer.apk",
+      "synced": true
+    },
+    {
+      "id": "velocity-browser",
+      "repo": "VelocityBrowser",
+      "name": "Velocity Browser",
+      "tagline": "Fast & Private Web Browser",
+      "description": "Automated consistently-signed build from commit f5c5089a737f202c736704028abe97b3ac9712e4.\nUsers can update directly over their existing install with zero data loss!",
+      "category": "Tools",
+      "icon": "browser",
+      "version": "v2.0.14",
+      "size": "22 MB",
+      "updatedAt": "Dec 29, 2026",
+      "updatedAtIso": "2026-12-29T17:06:32Z",
+      "features": [
+        "Speed-First Loading",
+        "Privacy Protection",
+        "Minimal UI"
+      ],
+      "downloadUrl": "https://github.com/danishali59397-prog/VelocityBrowser/releases/download/latest/app-debug.apk",
+      "synced": true
+    },
+    {
+      "id": "phantomlauncher",
+      "repo": "PhantomLauncher",
+      "name": "PhantomLauncher",
+      "tagline": "Ultra-lightweight privacy & stealth Android custom launcher with themes, icon styles, app locker, hidden vault, and auto",
+      "description": "Full Changelog: https://github.com/danishali59397-prog/PhantomLauncher/compare/v5.3.0...v5.4.0",
+      "category": "Tools",
+      "icon": "files",
+      "version": "v5.4.0",
+      "size": "3.0 MB",
+      "updatedAt": "Dec 25, 2026",
+      "updatedAtIso": "2026-12-25T16:06:42Z",
+      "features": [
+        "Direct APK Release",
+        "GitHub Synced",
+        "Android App"
+      ],
+      "downloadUrl": "https://github.com/danishali59397-prog/PhantomLauncher/releases/download/v5.4.0/PhantomLauncher-v5.4.0.apk",
+      "autoAdded": true,
+      "synced": true
+    },
+    {
+      "id": "vaultchat",
+      "repo": "VaultChat",
+      "name": "VaultChat",
+      "tagline": "Secure Private Messaging App",
+      "description": "",
+      "category": "Social",
+      "icon": "chat",
+      "version": "v1.2.9",
+      "size": "67 MB",
+      "updatedAt": "Dec 25, 2026",
+      "updatedAtIso": "2026-12-25T08:09:57Z",
+      "features": [
+        "Encrypted Private Chat",
+        "App Lock",
+        "Dark Privacy UI"
+      ],
+      "downloadUrl": "https://github.com/danishali59397-prog/VaultChat/releases/download/v1.2.9/app-debug.apk",
+      "synced": true
+    },
+    {
+      "id": "funchat",
+      "repo": "funcha",
+      "name": "FunChat",
+      "tagline": "Fun Social Chat App",
+      "description": "",
+      "category": "Social",
+      "icon": "funchat",
+      "version": "v2.9.4",
+      "size": "21 MB",
+      "updatedAt": "Dec 23, 2026",
+      "updatedAtIso": "2026-12-23T15:03:59Z",
+      "features": [
+        "Fast Messaging",
+        "Group Chats",
+        "Lightweight UI"
+      ],
+      "downloadUrl": "https://github.com/danishali59397-prog/funcha/releases/download/v2.9.4/app-debug.apk",
+      "synced": true
+    }
+  ]
+}

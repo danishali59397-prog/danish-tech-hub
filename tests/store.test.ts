@@ -110,12 +110,13 @@ test('CSP restricts connect-src strictly to self and api.github.com with zero un
   assert.equal(/\beval\s*\(/.test(scriptBody), false);
   assert.equal(/new\s+Function\s*\(/.test(scriptBody), false);
   assert.ok(html.includes('rel="noopener noreferrer nofollow"'));
-  assert.ok(html.includes('Verified Official Releases'));
-  assert.ok(html.includes('Live GitHub Sync'));
+  assert.ok(html.includes('Synced Releases'));
+  assert.ok(html.includes('./releases.json'));
+  assert.equal(html.includes('Offline Fallback'), false);
 });
 
-test('default catalog contains the exact 6 requested apps', () => {
-  const { APPS, BASE_CATEGORIES, getCategoryCounts } = loadStoreLogic();
+test('default catalog contains the exact 6 requested apps with real versions', () => {
+  const { APPS, BASE_CATEGORIES, getCategoryCounts, isGenericVersionTag, isTrustedGithubApkUrl } = loadStoreLogic();
   assert.equal(APPS.length, 6);
   assert.deepEqual(
     Array.from(APPS.map((a) => a.name)),
@@ -127,13 +128,32 @@ test('default catalog contains the exact 6 requested apps', () => {
     Tools: 2,
     Social: 2,
   });
-  assert.equal(APPS[0].downloadUrl, 'https://github.com/danishali59397-prog/CineSync/releases/latest/download/CineSync.apk');
-  assert.equal(APPS[1].downloadUrl, 'https://github.com/danishali59397-prog/OmniFiles/releases/latest/download/OmniFiles.apk');
-  assert.equal(APPS[2].downloadUrl, '#');
   assert.equal(APPS[3].repo, 'funcha');
-  assert.equal(APPS[3].downloadUrl, '#');
-  assert.equal(APPS[4].downloadUrl, '#');
-  assert.equal(APPS[5].downloadUrl, '#');
+  for (const app of APPS) {
+    assert.equal(isGenericVersionTag(app.version), false, `Expected non-generic version for ${app.name}, got ${app.version}`);
+    assert.notEqual(app.version.toLowerCase(), 'soon', `Expected real version instead of Soon for ${app.name}`);
+    assert.equal(isTrustedGithubApkUrl(app.downloadUrl), true, `Expected trusted APK URL for ${app.name}`);
+  }
+});
+
+test('build-time public/releases.json exists, is sanitized, and has zero generic versions', () => {
+  const { isGenericVersionTag, isTrustedGithubApkUrl, sanitizeCachedApps } = loadStoreLogic();
+  const raw = fs.readFileSync('public/releases.json', 'utf8');
+  const payload = JSON.parse(raw);
+  assert.ok(payload.generatedAt);
+  assert.equal(payload.owner, 'danishali59397-prog');
+  assert.ok(Array.isArray(payload.apps) && payload.apps.length >= 6);
+
+  const sanitized = sanitizeCachedApps(payload.apps);
+  assert.ok(sanitized && sanitized.length === payload.apps.length);
+  for (const app of payload.apps) {
+    assert.equal(isGenericVersionTag(app.version), false, `Generic version in releases.json for ${app.name}: ${app.version}`);
+    assert.equal(isTrustedGithubApkUrl(app.downloadUrl), true, `Untrusted APK URL in releases.json for ${app.name}`);
+  }
+  const names = new Set(payload.apps.map((a: { name: string }) => a.name));
+  for (const expected of ['CineSync', 'OmniFiles', 'VaultChat', 'FunChat', 'CineSilk Player', 'Velocity Browser']) {
+    assert.ok(names.has(expected), `Missing ${expected} in public/releases.json`);
+  }
 });
 
 test('strict URL and GitHub APK prefix validation block untrusted links', () => {

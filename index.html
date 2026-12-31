@@ -236,7 +236,7 @@ button,input,select,textarea{font:inherit;color:inherit}
             <span id="metaLiveApps">2 ready for download</span>
             <span class="hero-meta-sep is-last" aria-hidden="true">·</span>
             <span class="sync-controls">
-              <span class="sync-pill" id="syncStatusPill" aria-live="polite">Live GitHub Sync</span>
+              <span class="sync-pill" id="syncStatusPill" aria-live="polite">Synced Releases</span>
               <button type="button" class="btn-refresh" id="refreshSyncBtn" aria-label="Refresh apps from GitHub">&#x21bb; Refresh</button>
             </span>
           </div>
@@ -335,7 +335,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 const GITHUB_OWNER = "danishali59397-prog";
 const GITHUB_APK_PREFIX = "https://github.com/danishali59397-prog/";
 const GITHUB_API_REPOS = "https://api.github.com/users/danishali59397-prog/repos?sort=updated&per_page=30";
-const SYNC_CACHE_KEY = "dth_github_sync_v2";
+const RELEASES_SNAPSHOT_URL = "./releases.json";
+const SYNC_CACHE_KEY = "dth_github_sync_v3";
 const SYNC_TTL_MS = 10 * 60 * 1000;
 const RECENT_UPDATE_MS = 7 * 24 * 60 * 60 * 1000;
 const SKIP_REPOS = new Set(["danish-tech-hub"]);
@@ -350,14 +351,15 @@ let APPS = [
     "repo": "CineSync",
     "name": "CineSync",
     "tagline": "Watch Together Cinema App",
-    "description": "",
+    "description": "Automated signed build #9 of CineSync.\nSHA-256 verified inside the app before installation.",
     "category": "Media",
     "icon": "cinema",
-    "version": "Release",
-    "size": "",
-    "updatedAt": "",
+    "version": "Build #9",
+    "size": "25 MB",
+    "updatedAt": "Dec 31, 2026",
+    "updatedAtIso": "2026-12-31T16:57:49Z",
     "features": ["E2E Encrypted Sync", "YouTube & Local Movies", "4GB/64GB Turbo Lite"],
-    "downloadUrl": "https://github.com/danishali59397-prog/CineSync/releases/latest/download/CineSync.apk"
+    "downloadUrl": "https://github.com/danishali59397-prog/CineSync/releases/download/latest/CineSync.apk"
   },
   {
     "id": "omnifiles",
@@ -367,11 +369,12 @@ let APPS = [
     "description": "",
     "category": "Tools",
     "icon": "files",
-    "version": "Release",
-    "size": "",
-    "updatedAt": "",
+    "version": "Build 2026.12.31",
+    "size": "22 MB",
+    "updatedAt": "Dec 31, 2026",
+    "updatedAtIso": "2026-12-31T12:52:22Z",
     "features": ["Status Saver", "Offline Deleted Messages", "PDF Studio", "AES-256 Vault"],
-    "downloadUrl": "https://github.com/danishali59397-prog/OmniFiles/releases/latest/download/OmniFiles.apk"
+    "downloadUrl": "https://github.com/danishali59397-prog/OmniFiles/releases/download/latest/OmniFiles.apk"
   },
   {
     "id": "vaultchat",
@@ -381,11 +384,12 @@ let APPS = [
     "description": "",
     "category": "Social",
     "icon": "chat",
-    "version": "Soon",
-    "size": "",
-    "updatedAt": "",
+    "version": "v1.2.9",
+    "size": "67 MB",
+    "updatedAt": "Dec 25, 2026",
+    "updatedAtIso": "2026-12-25T08:09:57Z",
     "features": ["Encrypted Private Chat", "App Lock", "Dark Privacy UI"],
-    "downloadUrl": "#"
+    "downloadUrl": "https://github.com/danishali59397-prog/VaultChat/releases/download/v1.2.9/app-debug.apk"
   },
   {
     "id": "funchat",
@@ -395,39 +399,42 @@ let APPS = [
     "description": "",
     "category": "Social",
     "icon": "funchat",
-    "version": "Soon",
-    "size": "",
-    "updatedAt": "",
+    "version": "v2.9.4",
+    "size": "21 MB",
+    "updatedAt": "Dec 23, 2026",
+    "updatedAtIso": "2026-12-23T15:03:59Z",
     "features": ["Fast Messaging", "Group Chats", "Lightweight UI"],
-    "downloadUrl": "#"
+    "downloadUrl": "https://github.com/danishali59397-prog/funcha/releases/download/v2.9.4/app-debug.apk"
   },
   {
     "id": "cinesilk-player",
-    "repo": "CineSilk-Player",
+    "repo": "CineSilkPlayer",
     "name": "CineSilk Player",
     "tagline": "Lightweight HD Video Player",
-    "description": "",
+    "description": "Automated signed build of CineSilk Player from commit fbe342fe452300b98c42dd08f24f10b2d91c090d.",
     "category": "Media",
     "icon": "player",
-    "version": "Soon",
-    "size": "",
-    "updatedAt": "",
+    "version": "v1.0.106",
+    "size": "28 MB",
+    "updatedAt": "Dec 29, 2026",
+    "updatedAtIso": "2026-12-29T19:12:05Z",
     "features": ["Smooth HD Playback", "Gesture Controls", "Low-RAM Engine"],
-    "downloadUrl": "#"
+    "downloadUrl": "https://github.com/danishali59397-prog/CineSilkPlayer/releases/download/latest/CineSilkPlayer.apk"
   },
   {
     "id": "velocity-browser",
-    "repo": "Velocity-Browser",
+    "repo": "VelocityBrowser",
     "name": "Velocity Browser",
     "tagline": "Fast & Private Web Browser",
-    "description": "",
+    "description": "Automated consistently-signed build from commit f5c5089a737f202c736704028abe97b3ac9712e4.",
     "category": "Tools",
     "icon": "browser",
-    "version": "Soon",
-    "size": "",
-    "updatedAt": "",
+    "version": "v2.0.14",
+    "size": "22 MB",
+    "updatedAt": "Dec 29, 2026",
+    "updatedAtIso": "2026-12-29T17:06:32Z",
     "features": ["Speed-First Loading", "Privacy Protection", "Minimal UI"],
-    "downloadUrl": "#"
+    "downloadUrl": "https://github.com/danishali59397-prog/VelocityBrowser/releases/download/latest/app-debug.apk"
   }
 ];
 /* __APPS_DATA_END__ */
@@ -1597,7 +1604,9 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-/* GitHub Sync with 10-minute localStorage Cache */
+/* Release Snapshot (./releases.json) + Manual Live GitHub Refresh */
+let hasSnapshotData = false;
+
 function setSyncStatus(label, isOffline) {
   el.syncPill.textContent = label;
   el.syncPill.classList.toggle("is-offline", Boolean(isOffline));
@@ -1625,14 +1634,11 @@ function writeSyncCache(apps) {
   }
 }
 
-async function fetchJsonWithTimeout(url, timeoutMs) {
+async function fetchJsonWithTimeout(url, timeoutMs, headers) {
   const controller = new AbortController();
   const id = setTimeout(() => controller.abort(), timeoutMs);
   try {
-    const res = await fetch(url, {
-      headers: { Accept: "application/vnd.github+json" },
-      signal: controller.signal
-    });
+    const res = await fetch(url, { headers: headers || {}, signal: controller.signal });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return await res.json();
   } finally {
@@ -1640,26 +1646,65 @@ async function fetchJsonWithTimeout(url, timeoutMs) {
   }
 }
 
-async function syncFromGithub(forceRefresh) {
-  if (state.syncing || state.ownerDirty) return;
+async function loadInitialReleases() {
   const cached = readSyncCache();
-  if (cached && cached.isFresh && !forceRefresh) {
+  let snapshotApps = null;
+  let snapshotTs = 0;
+
+  try {
+    const payload = await fetchJsonWithTimeout(RELEASES_SNAPSHOT_URL, 5000, { Accept: "application/json" });
+    if (payload && Array.isArray(payload.apps)) {
+      snapshotApps = sanitizeCachedApps(payload.apps);
+      snapshotTs = parseTimestampMs(payload.generatedAt);
+    }
+  } catch (_) {
+    /* keep embedded versioned fallback if ./releases.json is unavailable */
+  }
+
+  if (state.ownerDirty) return;
+
+  if (cached && cached.isFresh && cached.timestamp > snapshotTs) {
     APPS = cached.apps;
+    hasSnapshotData = Boolean(snapshotApps);
     syncStoreUi();
     setSyncStatus("Live GitHub Sync", false);
     return;
   }
-  if (cached && !forceRefresh) {
-    APPS = cached.apps;
+
+  if (snapshotApps) {
+    APPS = snapshotApps;
+    hasSnapshotData = true;
     syncStoreUi();
+    setSyncStatus("Synced Releases", false);
+    return;
   }
 
+  if (cached) {
+    APPS = cached.apps;
+    hasSnapshotData = true;
+    syncStoreUi();
+    setSyncStatus("Synced Releases", false);
+    return;
+  }
+
+  setSyncStatus("Synced Releases", false);
+}
+
+async function syncFromGithub(forceRefresh) {
+  if (state.syncing || state.ownerDirty) return;
+  if (!forceRefresh) {
+    await loadInitialReleases();
+    return;
+  }
+
+  const prevLabel = el.syncPill.textContent || "Synced Releases";
   state.syncing = true;
   el.refreshBtn.disabled = true;
-  setSyncStatus("Syncing GitHub…", false);
+  setSyncStatus("Refreshing…", false);
 
   try {
-    const repos = await fetchJsonWithTimeout(GITHUB_API_REPOS, 8000);
+    const ghHeaders = { Accept: "application/vnd.github+json" };
+    const repos = await fetchJsonWithTimeout(GITHUB_API_REPOS, 8000, ghHeaders);
     if (!Array.isArray(repos)) throw new Error("Invalid repo list");
     const candidates = repos.filter((r) => r && !r.fork && !r.archived && isSafeRepoName(r.name) && !SKIP_REPOS.has(String(r.name).toLowerCase()));
 
@@ -1669,7 +1714,7 @@ async function syncFromGithub(forceRefresh) {
       const results = await Promise.allSettled(
         batch.map(async (repo) => {
           const relUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${encodeURIComponent(repo.name)}/releases?per_page=1`;
-          const releases = await fetchJsonWithTimeout(relUrl, 7000);
+          const releases = await fetchJsonWithTimeout(relUrl, 7000, ghHeaders);
           return { repo, release: Array.isArray(releases) && releases[0] ? releases[0] : null };
         })
       );
@@ -1679,14 +1724,16 @@ async function syncFromGithub(forceRefresh) {
     }
 
     if (state.ownerDirty) return;
+    if (entries.length === 0) throw new Error("No releases returned");
     APPS = mergeGithubReleases(DEFAULT_APPS_CLONE, entries);
     writeSyncCache(APPS);
+    hasSnapshotData = true;
     syncStoreUi();
     setSyncStatus("Live GitHub Sync", false);
-    if (forceRefresh) showToast("Synced latest releases from GitHub.");
+    showToast("Synced latest releases from GitHub.");
   } catch (_) {
-    setSyncStatus(cached ? "Cached Releases" : "Offline Fallback", true);
-    if (forceRefresh) showToast("Could not reach GitHub — showing cached apps.");
+    setSyncStatus(hasSnapshotData ? "Synced Releases" : prevLabel, false);
+    showToast("GitHub rate limited or unreachable — keeping synced releases.");
   } finally {
     state.syncing = false;
     el.refreshBtn.disabled = false;
@@ -1698,9 +1745,9 @@ el.refreshBtn.addEventListener("click", () => {
   syncFromGithub(true);
 });
 
-/* Initial Render + Auto GitHub Sync */
+/* Initial Render + Load Build-Time ./releases.json Snapshot (Zero Rate Limit) */
 syncStoreUi();
-syncFromGithub(false);
+loadInitialReleases();
 </script>
   </body>
 </html>
