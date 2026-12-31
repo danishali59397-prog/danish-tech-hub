@@ -1,0 +1,1475 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#09090B" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://api.github.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Danish Tech Hub — Personal Android App Store</title>
+    <meta name="description" content="Fast, lightweight, and privacy-first custom Android apps by Danish. Browse and download CineSync, OmniFiles, VaultChat, FunChat, CineSilk Player, and Velocity Browser." />
+    <meta property="og:title" content="Danish Tech Hub — Personal Android App Store" />
+    <meta property="og:description" content="Fast, lightweight, and privacy-first custom Android apps by Danish." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2309090B'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%2322D3EE' stroke-opacity='.5' stroke-width='2'/%3E%3Cpath d='M20 18h11c9.5 0 15 5.6 15 14s-5.5 14-15 14H20V18zm7.5 6.2v15.6H31c5.1 0 8-2.9 8-7.8s-2.9-7.8-8-7.8h-3.5z' fill='%2322D3EE'/%3E%3C/svg%3E" />
+    <style>
+:root{--bg:#09090b;--bg-elevated:#111115;--surface:rgba(20,20,25,.78);--surface-hover:rgba(26,26,33,.9);--border:rgba(255,255,255,.08);--border-strong:rgba(255,255,255,.14);--border-accent:rgba(34,211,238,.36);--text:#f4f4f5;--text-secondary:#a1a1aa;--text-muted:#93939f;--accent:#22d3ee;--accent-hover:#67e8f9;--accent-ink:#041317;--accent-soft:rgba(34,211,238,.12);--danger:#f87171;--danger-soft:rgba(248,113,113,.12);--ok:#34d399;--radius-card:20px;--radius-inner:12px;--radius-control:10px;--ease:cubic-bezier(.16,1,.3,1)}
+*,*::before,*::after{box-sizing:border-box}
+html{color-scheme:dark;scroll-behavior:smooth;background-color:var(--bg)}
+body{margin:0;min-height:100svh;font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:15px;line-height:1.55;letter-spacing:.01em;color:var(--text);background-color:var(--bg);background-image:radial-gradient(64rem 34rem at 50% -10%,rgba(34,211,238,.11),transparent 68%),radial-gradient(38rem 22rem at 85% 4%,rgba(56,189,248,.06),transparent 65%);background-repeat:no-repeat;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.container{width:100%;max-width:1120px;margin-inline:auto;padding-inline:16px}
+@media(min-width:640px){.container{padding-inline:24px}}
+@media(min-width:1024px){.container{padding-inline:32px}}
+.topbar{position:sticky;top:0;z-index:40;height:60px;background:rgba(9,9,11,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.topbar-inner{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{font-size:1rem;font-weight:700;letter-spacing:-.02em;color:var(--text);white-space:nowrap;flex-shrink:0;min-height:44px;display:inline-flex;align-items:center;user-select:none;-webkit-user-select:none;cursor:pointer;background:transparent;border:0;padding:0}
+.topnav{display:none;align-items:center;gap:28px}
+@media(min-width:768px){.topnav{display:flex}}
+.topnav a{font-size:.875rem;font-weight:500;color:var(--text-secondary);white-space:nowrap;flex-shrink:0;padding-block:6px;border-bottom:1px solid transparent;transition:color 160ms var(--ease),border-color 160ms var(--ease)}
+.topnav a:hover{color:var(--text);border-bottom-color:rgba(34,211,238,.55)}
+.topbar-action{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 14px;border-radius:var(--radius-control);border:1px solid var(--border-strong);background:rgba(255,255,255,.04);color:var(--text);font-size:.8125rem;font-weight:600;white-space:nowrap;flex-shrink:0;cursor:pointer;transition:background 160ms var(--ease),border-color 160ms var(--ease),transform 140ms var(--ease)}
+.topbar-action:hover{background:rgba(255,255,255,.09);border-color:var(--border-accent)}
+.topbar-action:active{transform:scale(.98)}
+.hero{padding-top:36px;padding-bottom:24px}
+@media(min-width:768px){.hero{padding-top:52px;padding-bottom:28px}}
+.hero-row{display:flex;flex-direction:column;gap:10px}
+.hero h1{margin:0;font-size:clamp(2rem,4.8vw,3.25rem);font-weight:700;line-height:1.08;letter-spacing:-.035em;text-wrap:balance;color:var(--text)}
+.hero-subtitle{margin:0;max-width:58ch;font-size:clamp(.975rem,1.8vw,1.125rem);line-height:1.5;color:var(--text-secondary)}
+.hero-meta{margin-top:6px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font-size:.8125rem;color:var(--text-muted);font-variant-numeric:tabular-nums}
+.hero-meta-sep{color:rgba(255,255,255,.22)}
+.sync-controls{display:inline-flex;align-items:center;gap:8px;flex-wrap:nowrap}
+.sync-pill{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:0 10px;border-radius:999px;border:1px solid rgba(34,211,238,.28);background:rgba(34,211,238,.08);color:var(--accent-hover);font-size:.75rem;font-weight:600;white-space:nowrap}
+.sync-pill.is-offline{border-color:var(--border-strong);background:rgba(255,255,255,.04);color:var(--text-secondary)}
+.btn-refresh{display:inline-flex;align-items:center;gap:5px;min-height:30px;padding:0 11px;border-radius:999px;border:1px solid var(--border-strong);background:rgba(255,255,255,.04);color:var(--text-secondary);font-size:.75rem;font-weight:600;white-space:nowrap;cursor:pointer;transition:color 150ms var(--ease),border-color 150ms var(--ease),background 150ms var(--ease)}
+.btn-refresh:hover:not(:disabled){color:var(--text);border-color:var(--border-accent);background:rgba(255,255,255,.08)}
+.btn-refresh:disabled{opacity:.6;cursor:wait}
+@media(max-width:520px){.hero-meta-sep.is-last,.hero-meta-note{display:none}.hero-meta{gap:8px 10px}.sync-controls{flex-basis:100%;margin-top:2px}}
+.toolbar{display:flex;flex-direction:column;gap:14px;padding-bottom:24px;margin-bottom:8px;border-bottom:1px solid var(--border)}
+@media(min-width:840px){.toolbar{flex-direction:row;align-items:center;justify-content:space-between;gap:20px}}
+.search-wrap{position:relative;width:100%}
+@media(min-width:840px){.search-wrap{max-width:340px}}
+.search-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--text-muted);pointer-events:none}
+.search-input{width:100%;min-height:46px;padding:10px 44px 10px 40px;border-radius:var(--radius-inner);border:1px solid var(--border-strong);background:rgba(17,17,21,.9);color:var(--text);font-size:.9375rem;transition:border-color 160ms var(--ease),background 160ms var(--ease),box-shadow 160ms var(--ease)}
+.search-input::placeholder{color:var(--text-muted)}
+.search-input:focus{outline:none;border-color:var(--accent);background:#141419;box-shadow:0 0 0 3px rgba(34,211,238,.14)}
+.search-input::-webkit-search-cancel-button,.search-input::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
+.search-clear{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;border-radius:8px;background:transparent;color:var(--text-muted);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:color 150ms var(--ease),background 150ms var(--ease)}
+.search-clear:hover{color:var(--text);background:rgba(255,255,255,.07)}
+.search-clear[hidden]{display:none}
+.filter-bar{display:flex;align-items:center;gap:4px;overflow-x:auto;padding:4px;border-radius:var(--radius-inner);background:rgba(17,17,21,.85);border:1px solid var(--border);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.filter-bar::-webkit-scrollbar{display:none}
+.filter-btn{min-height:38px;padding:0 13px;border-radius:8px;border:0;background:transparent;color:var(--text-secondary);font-size:.8125rem;font-weight:600;white-space:nowrap;flex-shrink:0;cursor:pointer;transition:color 150ms var(--ease),background 150ms var(--ease)}
+.filter-btn:hover{color:var(--text);background:rgba(255,255,255,.05)}
+.filter-btn[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent-hover);box-shadow:inset 0 0 0 1px rgba(34,211,238,.28)}
+.filter-count{margin-left:5px;font-size:.75rem;opacity:.72;font-variant-numeric:tabular-nums}
+@media(max-width:639px){.filter-bar{gap:2px;justify-content:space-between}.filter-btn{min-height:44px;padding:0 9px;font-size:.78rem}.filter-count{margin-left:3px;font-size:.7rem}}
+.catalog-section{padding-top:20px;padding-bottom:40px}
+.catalog-header{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:18px}
+.catalog-title{margin:0;font-size:1rem;font-weight:600;color:var(--text);letter-spacing:-.01em}
+.catalog-status{margin:0;font-size:.8125rem;color:var(--text-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.apps-grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:640px){.apps-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}}
+@media(min-width:1024px){.apps-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.apps-grid.count-1{grid-template-columns:minmax(0,560px)}.apps-grid.count-2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.app-card{display:flex;flex-direction:column;gap:16px;padding:20px;border-radius:var(--radius-card);background:var(--surface);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--border);transition:transform 180ms var(--ease),border-color 180ms var(--ease),background 180ms var(--ease);min-width:0}
+.app-card:hover{transform:translateY(-2px);background:var(--surface-hover);border-color:var(--border-accent)}
+.card-top{display:flex;align-items:flex-start;gap:14px;min-width:0}
+.app-icon{width:52px;height:52px;border-radius:14px;flex-shrink:0;display:grid;place-items:center;font-size:1.5rem;border:1px solid rgba(255,255,255,.12);background:var(--icon-bg,rgba(34,211,238,.12));color:var(--icon-fg,#67e8f9)}
+.app-icon svg{width:26px;height:26px}
+.card-heading{flex:1;min-width:0}
+.card-title-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.app-title-btn{margin:0;padding:0;border:0;background:transparent;color:var(--text);font-size:1.125rem;font-weight:700;letter-spacing:-.02em;line-height:1.25;text-align:left;cursor:pointer;transition:color 150ms var(--ease);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.app-title-btn:hover{color:var(--accent-hover)}
+.version-badge{flex-shrink:0;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:.72rem;font-weight:600;font-variant-numeric:tabular-nums;padding:3px 8px;border-radius:6px;border:1px solid var(--border-strong);background:rgba(255,255,255,.04);color:var(--text-secondary);white-space:nowrap}
+.version-badge.is-live{border-color:rgba(34,211,238,.3);background:rgba(34,211,238,.09);color:var(--accent-hover)}
+.card-category{margin:4px 0 0;font-size:.8125rem;color:var(--text-muted);font-variant-numeric:tabular-nums}
+.app-desc{margin:0;font-size:.9375rem;line-height:1.5;color:var(--text-secondary)}
+.features-row{display:flex;flex-wrap:wrap;gap:6px}
+.feature-chip{display:inline-flex;align-items:center;padding:4px 8px;border-radius:7px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.06);color:#d4d4d8;font-size:.73rem;font-weight:500;line-height:1.25}
+.feature-more{display:inline-flex;align-items:center;padding:4px 7px;border-radius:7px;border:1px solid transparent;background:transparent;color:var(--accent);font-size:.73rem;font-weight:600;cursor:pointer;transition:background 150ms var(--ease),color 150ms var(--ease)}
+.feature-more:hover{background:var(--accent-soft);color:var(--accent-hover)}
+.card-actions{margin-top:auto;padding-top:4px;display:flex;align-items:center;gap:10px}
+.btn-download,.btn-share{min-height:44px;border-radius:var(--radius-control);font-size:.875rem;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;cursor:pointer;transition:background 160ms var(--ease),border-color 160ms var(--ease),color 160ms var(--ease),transform 140ms var(--ease)}
+.btn-download{flex:1;padding:0 16px;border:1px solid transparent;background:var(--accent);color:var(--accent-ink)}
+.btn-download:hover{background:var(--accent-hover)}
+.btn-download:active,.btn-share:active{transform:scale(.98)}
+.btn-download.is-soon{background:rgba(255,255,255,.06);border-color:var(--border-strong);color:var(--text-secondary)}
+.btn-download.is-soon:hover{background:rgba(255,255,255,.1);color:var(--text)}
+.btn-share{flex-shrink:0;padding:0 14px;border:1px solid var(--border-strong);background:rgba(255,255,255,.03);color:var(--text)}
+.btn-share:hover{background:rgba(255,255,255,.08);border-color:var(--border-accent)}
+.btn-share.is-copied{border-color:rgba(34,211,238,.45);background:var(--accent-soft);color:var(--accent-hover)}
+.btn-icon{width:16px;height:16px;flex-shrink:0}
+.empty-state{padding:52px 24px;border-radius:var(--radius-card);border:1px dashed var(--border-strong);background:rgba(17,17,21,.55);text-align:center}
+.empty-state[hidden]{display:none}
+.empty-state h3{margin:0 0 6px;font-size:1.0625rem;font-weight:600;color:var(--text)}
+.empty-state p{margin:0 0 18px;font-size:.9375rem;color:var(--text-secondary)}
+.btn-reset{min-height:44px;padding:0 18px;border-radius:var(--radius-control);border:1px solid var(--border-accent);background:var(--accent-soft);color:var(--accent-hover);font-size:.875rem;font-weight:600;cursor:pointer;transition:background 150ms var(--ease)}
+.btn-reset:hover{background:rgba(34,211,238,.2)}
+.install-section{padding-bottom:48px}
+.install-details{border-radius:var(--radius-card);border:1px solid var(--border);background:var(--surface);overflow:hidden}
+.install-summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 20px;min-height:58px;cursor:pointer;font-size:.95rem;font-weight:600;color:var(--text);transition:background 150ms var(--ease)}
+.install-summary::-webkit-details-marker{display:none}
+.install-summary:hover{background:rgba(255,255,255,.03)}
+.install-summary-text{display:flex;flex-direction:column;gap:2px}
+.install-summary-sub{font-size:.8125rem;font-weight:400;color:var(--text-muted)}
+.install-chevron{width:18px;height:18px;flex-shrink:0;color:var(--text-secondary);transition:transform 200ms var(--ease)}
+.install-details[open] .install-chevron{transform:rotate(180deg);color:var(--accent)}
+.install-body{padding:0 20px 20px;border-top:1px solid var(--border)}
+.install-quickline{margin:16px 0 14px;font-size:.9375rem;font-weight:500;color:var(--text)}
+.install-steps{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:768px){.install-steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+.install-step{padding-top:12px;border-top:1px solid rgba(255,255,255,.06)}
+.install-step-num{font-size:.75rem;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}
+.install-step-title{margin:4px 0 2px;font-size:.875rem;font-weight:600;color:var(--text)}
+.install-step-desc{margin:0;font-size:.8125rem;color:var(--text-secondary)}
+.footer{border-top:1px solid var(--border);padding-block:24px 36px}
+.footer-inner{display:flex;flex-direction:column;gap:12px;align-items:flex-start;justify-content:space-between;font-size:.84rem;color:var(--text-muted)}
+@media(min-width:640px){.footer-inner{flex-direction:row;align-items:center}}
+.footer-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.verified-badge{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:500;color:var(--ok)}
+.verified-badge svg{width:15px;height:15px;flex-shrink:0}
+.footer-links{display:flex;align-items:center;gap:18px}
+.footer-link{display:inline-flex;align-items:center;gap:6px;color:var(--text-secondary);font-weight:500;min-height:36px;transition:color 150ms var(--ease)}
+.footer-link:hover{color:var(--accent-hover)}
+.app-dialog{margin:auto;width:min(92vw,480px);max-height:90svh;padding:0;border:1px solid var(--border-strong);border-radius:22px;background:#111116;color:var(--text);box-shadow:0 24px 64px rgba(0,0,0,.72);overflow:auto}
+.app-dialog.is-wide{width:min(94vw,680px)}
+.app-dialog::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(6px)}
+.dialog-inner{padding:22px;display:flex;flex-direction:column;gap:16px}
+.dialog-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.dialog-title{margin:0;font-size:1.25rem;letter-spacing:-.02em;line-height:1.25}
+.dialog-close{width:40px;height:40px;flex-shrink:0;border-radius:10px;border:1px solid var(--border);background:rgba(255,255,255,.04);color:var(--text-secondary);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background 150ms var(--ease),color 150ms var(--ease)}
+.dialog-close:hover{background:rgba(255,255,255,.1);color:var(--text)}
+.dialog-section-label{margin:0 0 8px;font-size:.75rem;font-weight:600;color:var(--text-muted)}
+.dialog-features{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.dialog-features li{font-size:.875rem;color:var(--text);padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06)}
+.dialog-changelog{margin:0;font-size:.875rem;line-height:1.55;color:var(--text-secondary);white-space:pre-line}
+.dialog-note{margin:0;font-size:.8125rem;color:var(--text-muted)}
+.owner-note{margin:0;padding:12px 14px;border-radius:12px;background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.22);font-size:.8125rem;line-height:1.5;color:#cffafe}
+.owner-toolbar{display:flex;flex-wrap:wrap;gap:8px}
+.owner-toolbar .btn-download,.owner-toolbar .btn-share{min-height:42px;font-size:.8125rem;padding:0 13px}
+@media(max-width:520px){.owner-toolbar .btn-download,.owner-toolbar .btn-share{flex:1 1 100%}}
+.owner-list{display:flex;flex-direction:column;gap:10px}
+.owner-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 12px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--border)}
+.owner-row-info{display:flex;align-items:center;gap:12px;min-width:0;flex:1 1 200px}
+.owner-row-info .app-icon{width:40px;height:40px;border-radius:11px;font-size:1.15rem}
+.owner-row-info .app-icon svg{width:20px;height:20px}
+.owner-row-text{min-width:0}
+.owner-row-name{margin:0;font-size:.925rem;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.owner-row-sub{margin:2px 0 0;font-size:.75rem;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.owner-row-actions{display:flex;gap:6px;flex-shrink:0}
+@media(max-width:520px){.owner-row-actions{width:100%}.owner-row-actions .btn-mini{flex:1}}
+.btn-mini{min-height:38px;padding:0 11px;border-radius:8px;border:1px solid var(--border-strong);background:rgba(255,255,255,.04);color:var(--text);font-size:.78rem;font-weight:600;cursor:pointer;white-space:nowrap;transition:background 150ms var(--ease),border-color 150ms var(--ease),color 150ms var(--ease)}
+.btn-mini:hover{background:rgba(255,255,255,.1);border-color:var(--border-accent)}
+.btn-mini.is-danger{color:var(--danger);border-color:rgba(248,113,113,.3);background:var(--danger-soft)}
+.btn-mini.is-danger:hover{background:rgba(248,113,113,.22)}
+.owner-form{display:flex;flex-direction:column;gap:12px}
+.form-grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:520px){.form-grid.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.form-grid.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-size:.78rem;font-weight:600;color:var(--text-secondary)}
+.field input,.field select,.field textarea{width:100%;min-height:42px;padding:9px 12px;border-radius:10px;border:1px solid var(--border-strong);background:#0c0c10;color:var(--text);font-size:.875rem}
+.field textarea{min-height:76px;resize:vertical;line-height:1.45}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(34,211,238,.14)}
+.field-hint{margin:0;font-size:.73rem;color:var(--text-muted)}
+.form-error{margin:0;padding:9px 12px;border-radius:10px;border:1px solid rgba(248,113,113,.38);background:var(--danger-soft);color:#fecaca;font-size:.8125rem}
+.form-error[hidden]{display:none}
+.toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translate(-50%,16px);opacity:0;pointer-events:none;z-index:60;max-width:calc(100vw - 32px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:11px 18px;border-radius:12px;background:#18181f;border:1px solid rgba(34,211,238,.35);color:var(--text);font-size:.875rem;font-weight:500;box-shadow:0 12px 32px rgba(0,0,0,.55);transition:opacity 180ms var(--ease),transform 180ms var(--ease)}
+.toast.is-visible{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a href="#top" class="brand" id="brandTrigger">Danish Tech Hub</a>
+        <nav class="topnav" aria-label="Primary navigation">
+          <a href="#apps">Apps</a>
+          <a href="#install">How to Install</a>
+          <a href="https://github.com/danishali59397-prog" target="_blank" rel="noopener noreferrer nofollow">GitHub</a>
+        </nav>
+        <button type="button" class="topbar-action" id="shareStoreBtn" aria-label="Share Danish Tech Hub link">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+          Share Hub
+        </button>
+      </div>
+    </header>
+
+    <main id="top" class="container">
+      <section class="hero" aria-labelledby="hero-heading">
+        <div class="hero-row">
+          <h1 id="hero-heading">Danish Tech Hub</h1>
+          <p class="hero-subtitle">Fast, Lightweight &amp; Privacy-First Apps by Danish</p>
+          <div class="hero-meta" id="heroMeta">
+            <span id="metaTotalApps">6 apps</span>
+            <span class="hero-meta-sep" aria-hidden="true">·</span>
+            <span id="metaLiveApps">2 ready for download</span>
+            <span class="hero-meta-sep is-last" aria-hidden="true">·</span>
+            <span class="sync-controls">
+              <span class="sync-pill" id="syncStatusPill" aria-live="polite">Live GitHub Sync</span>
+              <button type="button" class="btn-refresh" id="refreshSyncBtn" aria-label="Refresh apps from GitHub">&#x21bb; Refresh</button>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <section class="toolbar" aria-label="Search and filter apps">
+        <div class="search-wrap">
+          <label for="searchInput" class="sr-only">Search apps by name, feature, or category</label>
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input id="searchInput" class="search-input" type="search" placeholder="Search apps or features..." autocomplete="off" spellcheck="false" />
+          <button type="button" class="search-clear" id="searchClearBtn" aria-label="Clear search" hidden>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+        <div class="filter-bar" id="filterBar" role="group" aria-label="Filter apps by category"></div>
+      </section>
+
+      <section id="apps" class="catalog-section" aria-labelledby="catalog-heading">
+        <div class="catalog-header">
+          <h2 id="catalog-heading" class="catalog-title">App Directory</h2>
+          <p id="catalogStatus" class="catalog-status" aria-live="polite"></p>
+        </div>
+        <div id="appsGrid" class="apps-grid is-default" data-testid="apps-grid"></div>
+        <div id="emptyState" class="empty-state" hidden>
+          <h3>No matching apps found</h3>
+          <p id="emptyMessage">Try another keyword or switch back to all categories.</p>
+          <button type="button" class="btn-reset" id="resetFiltersBtn">Reset filters</button>
+        </div>
+      </section>
+
+      <section id="install" class="install-section" aria-label="Installation guide">
+        <details class="install-details">
+          <summary class="install-summary">
+            <span class="install-summary-text">
+              <span>How to Install</span>
+              <span class="install-summary-sub">Tap Download &rarr; Open APK &rarr; Allow &lsquo;Install from unknown sources&rsquo; if asked</span>
+            </span>
+            <svg class="install-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="install-body">
+            <p class="install-quickline">Installing a direct APK takes less than a minute on Android:</p>
+            <ol class="install-steps">
+              <li class="install-step">
+                <span class="install-step-num">Step 1</span>
+                <p class="install-step-title">Download the APK</p>
+                <p class="install-step-desc">Tap the Download APK button on any available app card to save the latest release file from GitHub.</p>
+              </li>
+              <li class="install-step">
+                <span class="install-step-num">Step 2</span>
+                <p class="install-step-title">Open the downloaded file</p>
+                <p class="install-step-desc">Tap the download notification or locate the APK inside your Downloads folder.</p>
+              </li>
+              <li class="install-step">
+                <span class="install-step-num">Step 3</span>
+                <p class="install-step-title">Allow install permission</p>
+                <p class="install-step-desc">If Android prompts you, enable &lsquo;Install from unknown sources&rsquo; for your browser or file manager, then tap Install.</p>
+              </li>
+            </ol>
+          </div>
+        </details>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div class="footer-meta">
+          <span>&copy; 2026 Danish Tech Hub</span>
+          <span class="verified-badge" aria-label="Verified Official Releases">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
+            Verified Official Releases
+          </span>
+        </div>
+        <div class="footer-links">
+          <a class="footer-link" href="#install">Install Guide</a>
+          <a class="footer-link" href="https://github.com/danishali59397-prog" target="_blank" rel="noopener noreferrer nofollow">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"></path></svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <dialog id="appDialog" class="app-dialog" aria-labelledby="dialogTitle">
+      <div class="dialog-inner" id="dialogContent"></div>
+    </dialog>
+
+    <dialog id="ownerDialog" class="app-dialog is-wide" aria-labelledby="ownerDialogTitle">
+      <div class="dialog-inner" id="ownerContent"></div>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script>
+const GITHUB_OWNER = "danishali59397-prog";
+const GITHUB_APK_PREFIX = "https://github.com/danishali59397-prog/";
+const GITHUB_API_REPOS = "https://api.github.com/users/danishali59397-prog/repos?sort=updated&per_page=30";
+const SYNC_CACHE_KEY = "dth_github_sync_v1";
+const SYNC_TTL_MS = 10 * 60 * 1000;
+const SKIP_REPOS = new Set(["danish-tech-hub"]);
+
+const BASE_CATEGORIES = ["All", "Media", "Tools", "Social"];
+const APP_CATEGORIES = ["Media", "Tools", "Social", "AI"];
+
+/* __APPS_DATA_START__ */
+let APPS = [
+  {
+    "id": "cinesync",
+    "repo": "CineSync",
+    "name": "CineSync",
+    "tagline": "Watch Together Cinema App",
+    "description": "",
+    "category": "Media",
+    "icon": "cinema",
+    "version": "Latest",
+    "size": "",
+    "updatedAt": "",
+    "features": ["E2E Encrypted Sync", "YouTube & Local Movies", "4GB/64GB Turbo Lite"],
+    "downloadUrl": "https://github.com/danishali59397-prog/CineSync/releases/latest/download/CineSync.apk"
+  },
+  {
+    "id": "omnifiles",
+    "repo": "OmniFiles",
+    "name": "OmniFiles",
+    "tagline": "Smart File Manager & WhatsApp Suite",
+    "description": "",
+    "category": "Tools",
+    "icon": "files",
+    "version": "Latest",
+    "size": "",
+    "updatedAt": "",
+    "features": ["Status Saver", "Offline Deleted Messages", "PDF Studio", "AES-256 Vault"],
+    "downloadUrl": "https://github.com/danishali59397-prog/OmniFiles/releases/latest/download/OmniFiles.apk"
+  },
+  {
+    "id": "vaultchat",
+    "repo": "VaultChat",
+    "name": "VaultChat",
+    "tagline": "Secure Private Messaging App",
+    "description": "",
+    "category": "Social",
+    "icon": "chat",
+    "version": "Soon",
+    "size": "",
+    "updatedAt": "",
+    "features": ["Encrypted Private Chat", "App Lock", "Dark Privacy UI"],
+    "downloadUrl": "#"
+  },
+  {
+    "id": "funchat",
+    "repo": "funcha",
+    "name": "FunChat",
+    "tagline": "Fun Social Chat App",
+    "description": "",
+    "category": "Social",
+    "icon": "funchat",
+    "version": "Soon",
+    "size": "",
+    "updatedAt": "",
+    "features": ["Fast Messaging", "Group Chats", "Lightweight UI"],
+    "downloadUrl": "#"
+  },
+  {
+    "id": "cinesilk-player",
+    "repo": "CineSilk-Player",
+    "name": "CineSilk Player",
+    "tagline": "Lightweight HD Video Player",
+    "description": "",
+    "category": "Media",
+    "icon": "player",
+    "version": "Soon",
+    "size": "",
+    "updatedAt": "",
+    "features": ["Smooth HD Playback", "Gesture Controls", "Low-RAM Engine"],
+    "downloadUrl": "#"
+  },
+  {
+    "id": "velocity-browser",
+    "repo": "Velocity-Browser",
+    "name": "Velocity Browser",
+    "tagline": "Fast & Private Web Browser",
+    "description": "",
+    "category": "Tools",
+    "icon": "browser",
+    "version": "Soon",
+    "size": "",
+    "updatedAt": "",
+    "features": ["Speed-First Loading", "Privacy Protection", "Minimal UI"],
+    "downloadUrl": "#"
+  }
+];
+/* __APPS_DATA_END__ */
+
+const DEFAULT_APPS_CLONE = JSON.parse(JSON.stringify(APPS));
+const SVG_NS = "http://www.w3.org/2000/svg";
+
+const ICON_PRESETS = {
+  cinema: { bg: "rgba(34,211,238,.14)", fg: "#67e8f9", shapes: [["rect", { x: 2, y: 4, width: 20, height: 16, rx: 3 }], ["polygon", { points: "10 9 15 12 10 15 10 9", fill: "currentColor", stroke: "none" }]] },
+  player: { bg: "rgba(56,189,248,.14)", fg: "#7dd3fc", shapes: [["circle", { cx: 12, cy: 12, r: 9 }], ["polygon", { points: "10 8 16 12 10 16 10 8", fill: "currentColor", stroke: "none" }]] },
+  files: { bg: "rgba(56,189,248,.14)", fg: "#7dd3fc", shapes: [["path", { d: "M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z" }], ["path", { d: "M9 13h6" }]] },
+  browser: { bg: "rgba(14,165,233,.16)", fg: "#38bdf8", shapes: [["circle", { cx: 12, cy: 12, r: 9 }], ["path", { d: "M3 12h18" }], ["path", { d: "M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z" }]] },
+  chat: { bg: "rgba(45,212,191,.14)", fg: "#5eead4", shapes: [["rect", { x: 5, y: 11, width: 14, height: 10, rx: 2 }], ["path", { d: "M8 11V7a4 4 0 0 1 8 0v4" }]] },
+  funchat: { bg: "rgba(129,140,248,.16)", fg: "#a5b4fc", shapes: [["path", { d: "M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" }]] },
+  ai: { bg: "rgba(148,163,184,.18)", fg: "#e2e8f0", shapes: [["rect", { x: 6, y: 6, width: 12, height: 12, rx: 3 }], ["path", { d: "M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" }]] }
+};
+
+const UI_SHAPES = {
+  download: [["path", { d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" }], ["polyline", { points: "7 10 12 15 17 10" }], ["line", { x1: 12, y1: 15, x2: 12, y2: 3 }]],
+  clock: [["circle", { cx: 12, cy: 12, r: 9 }], ["polyline", { points: "12 7 12 12 15 14" }]],
+  share: [["circle", { cx: 18, cy: 5, r: 3 }], ["circle", { cx: 6, cy: 12, r: 3 }], ["circle", { cx: 18, cy: 19, r: 3 }], ["line", { x1: 8.59, y1: 13.51, x2: 15.42, y2: 17.49 }], ["line", { x1: 15.41, y1: 6.51, x2: 8.59, y2: 10.49 }]],
+  check: [["polyline", { points: "20 6 9 17 4 12" }]],
+  close: [["line", { x1: 18, y1: 6, x2: 6, y2: 18 }], ["line", { x1: 6, y1: 6, x2: 18, y2: 18 }]],
+  plus: [["line", { x1: 12, y1: 5, x2: 12, y2: 19 }], ["line", { x1: 5, y1: 12, x2: 19, y2: 12 }]],
+  copy: [["rect", { x: 9, y: 9, width: 13, height: 13, rx: 2 }], ["path", { d: "M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" }]]
+};
+
+/* Strict URL validation: allow ONLY valid https:// URLs or exact "#" placeholder */
+function validateDownloadUrl(url) {
+  if (typeof url !== "string") return { ok: false, value: "", reason: "URL must be text." };
+  const trimmed = url.trim();
+  if (trimmed === "" || trimmed === "#") return { ok: true, value: "#", isPlaceholder: true };
+  if (/[\u0000-\u001F\u007F\s]/.test(trimmed)) return { ok: false, value: "", reason: "URL cannot contain spaces or control characters." };
+  let parsed;
+  try {
+    parsed = new URL(trimmed);
+  } catch (_) {
+    return { ok: false, value: "", reason: "Enter a valid https:// URL or #." };
+  }
+  if (parsed.protocol !== "https:" || !parsed.hostname) {
+    return { ok: false, value: "", reason: "Only https:// download links (or #) are allowed." };
+  }
+  if (parsed.username || parsed.password) {
+    return { ok: false, value: "", reason: "URLs must not embed credentials." };
+  }
+  return { ok: true, value: parsed.href, isPlaceholder: false };
+}
+
+/* Strict GitHub synced APK check: MUST start with https://github.com/danishali59397-prog/ */
+function isTrustedGithubApkUrl(url) {
+  const check = validateDownloadUrl(url);
+  if (!check.ok || check.isPlaceholder) return false;
+  try {
+    const parsed = new URL(check.value);
+    return (
+      parsed.protocol === "https:" &&
+      parsed.hostname.toLowerCase() === "github.com" &&
+      parsed.href.startsWith(GITHUB_APK_PREFIX) &&
+      parsed.pathname.toLowerCase().endsWith(".apk")
+    );
+  } catch (_) {
+    return false;
+  }
+}
+
+function normalizeRepoKey(value) {
+  return String(value || "").toLowerCase().replace(/[\s_-]+/g, "");
+}
+
+function isSafeRepoName(name) {
+  return typeof name === "string" && /^[A-Za-z0-9._-]{1,100}$/.test(name);
+}
+
+function formatBytesToMb(bytes) {
+  const n = Number(bytes);
+  if (!Number.isFinite(n) || n <= 0) return "";
+  const mb = n / (1024 * 1024);
+  if (mb < 0.1) return `${Math.max(1, Math.round(n / 1024))} KB`;
+  return `${mb >= 10 ? Math.round(mb) : mb.toFixed(1)} MB`;
+}
+
+function formatShortDate(iso) {
+  if (!iso) return "";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "";
+  try {
+    return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  } catch (_) {
+    return iso.slice(0, 10);
+  }
+}
+
+function formatRepoDisplayName(repoName) {
+  return String(repoName || "").replace(/[-_]+/g, " ").trim() || "App";
+}
+
+function detectCategoryFromRepo(repo) {
+  const hay = [repo.name, repo.description, ...(Array.isArray(repo.topics) ? repo.topics : [])].join(" ").toLowerCase();
+  if (/\b(ai|llm|gpt|bot|assistant|gemini|chat-ai|model)\b/.test(hay)) return "AI";
+  if (/\b(video|movie|cinema|player|stream|music|audio|media|gallery|photo|iptv)\b/.test(hay)) return "Media";
+  if (/\b(chat|social|message|messaging|messenger|feed|stories|reels|community)\b/.test(hay)) return "Social";
+  return "Tools";
+}
+
+function defaultIconForCategory(category) {
+  if (category === "Media") return "player";
+  if (category === "Social") return "funchat";
+  if (category === "AI") return "ai";
+  return "files";
+}
+
+function extractFeaturesFromRepo(repo) {
+  const ignored = new Set(["android", "apk", "app", "kotlin", "java", "mobile", "open-source", "opensource", "release", "releases", "github"]);
+  const topics = Array.isArray(repo.topics)
+    ? repo.topics
+        .map((t) => String(t || "").trim())
+        .filter((t) => t && !ignored.has(t.toLowerCase()))
+        .slice(0, 4)
+        .map((t) => t.replace(/[-_]+/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()))
+    : [];
+  return topics.length > 0 ? topics : ["Direct APK Release", "GitHub Synced", "Android App"];
+}
+
+function pickApkAsset(release) {
+  if (!release || release.draft || !Array.isArray(release.assets)) return null;
+  for (const asset of release.assets) {
+    if (!asset || typeof asset.name !== "string") continue;
+    if (!asset.name.toLowerCase().endsWith(".apk")) continue;
+    if (isTrustedGithubApkUrl(asset.browser_download_url)) {
+      return {
+        url: asset.browser_download_url.trim(),
+        size: formatBytesToMb(asset.size),
+        name: asset.name
+      };
+    }
+  }
+  return null;
+}
+
+function mergeGithubReleases(baseApps, entries) {
+  const merged = baseApps.map((app) => ({ ...app, features: Array.isArray(app.features) ? [...app.features] : [] }));
+  const matchedKeys = new Map();
+  merged.forEach((app, idx) => {
+    if (app.repo) matchedKeys.set(normalizeRepoKey(app.repo), idx);
+    matchedKeys.set(normalizeRepoKey(app.name), idx);
+    matchedKeys.set(normalizeRepoKey(app.id), idx);
+  });
+
+  const existingIds = merged.map((a) => a.id);
+
+  for (const entry of Array.isArray(entries) ? entries : []) {
+    const repo = entry && entry.repo;
+    const release = entry && entry.release;
+    if (!repo || repo.fork || repo.archived || !isSafeRepoName(repo.name)) continue;
+    const repoKey = normalizeRepoKey(repo.name);
+    if (SKIP_REPOS.has(String(repo.name).toLowerCase())) continue;
+
+    const apk = pickApkAsset(release);
+    if (!apk) continue;
+
+    const version = String((release && release.tag_name) || "").trim() || "Latest";
+    const updatedAt = formatShortDate((release && (release.published_at || release.created_at)) || repo.updated_at);
+    const notes = String((release && release.body) || "").trim().slice(0, 1000);
+
+    if (matchedKeys.has(repoKey)) {
+      const idx = matchedKeys.get(repoKey);
+      const current = merged[idx];
+      merged[idx] = {
+        ...current,
+        repo: repo.name,
+        version,
+        size: apk.size || current.size || "",
+        updatedAt: updatedAt || current.updatedAt || "",
+        description: notes || current.description || "",
+        downloadUrl: apk.url,
+        synced: true
+      };
+    } else {
+      const category = detectCategoryFromRepo(repo);
+      const newId = slugifyId(repo.name, existingIds);
+      existingIds.push(newId);
+      const newApp = {
+        id: newId,
+        repo: repo.name,
+        name: formatRepoDisplayName(repo.name),
+        tagline: String(repo.description || "").trim().slice(0, 120) || "Custom Android app by Danish.",
+        description: notes,
+        category,
+        icon: defaultIconForCategory(category),
+        version,
+        size: apk.size,
+        updatedAt,
+        features: extractFeaturesFromRepo(repo),
+        downloadUrl: apk.url,
+        autoAdded: true,
+        synced: true
+      };
+      matchedKeys.set(repoKey, merged.length);
+      merged.push(newApp);
+    }
+  }
+
+  return merged;
+}
+
+function sanitizeCachedApps(rawApps) {
+  if (!Array.isArray(rawApps)) return null;
+  const clean = [];
+  for (const item of rawApps.slice(0, 50)) {
+    if (!item || typeof item !== "object" || typeof item.name !== "string" || !item.name.trim()) continue;
+    const urlCheck = validateDownloadUrl(item.downloadUrl);
+    if (!urlCheck.ok) continue;
+    const safeUrl = urlCheck.isPlaceholder ? "#" : (item.autoAdded || item.synced ? (isTrustedGithubApkUrl(urlCheck.value) ? urlCheck.value : "#") : urlCheck.value);
+    clean.push({
+      id: slugifyId(item.id || item.name, clean.map((a) => a.id)),
+      repo: typeof item.repo === "string" ? item.repo.slice(0, 100) : "",
+      name: item.name.trim().slice(0, 60),
+      tagline: String(item.tagline || "").trim().slice(0, 120) || "Custom Android app by Danish.",
+      description: String(item.description || "").trim().slice(0, 1000),
+      category: APP_CATEGORIES.includes(item.category) ? item.category : "Tools",
+      icon: typeof item.icon === "string" && item.icon.trim() ? item.icon.trim().slice(0, 16) : "files",
+      version: String(item.version || (safeUrl === "#" ? "Soon" : "Latest")).trim().slice(0, 24),
+      size: String(item.size || "").trim().slice(0, 20),
+      updatedAt: String(item.updatedAt || "").trim().slice(0, 24),
+      features: Array.isArray(item.features) ? item.features.map((f) => String(f || "").trim()).filter(Boolean).slice(0, 6) : [],
+      downloadUrl: safeUrl,
+      autoAdded: Boolean(item.autoAdded),
+      synced: Boolean(item.synced)
+    });
+  }
+  return clean.length > 0 ? clean : null;
+}
+
+function getVisibleCategories(apps) {
+  const cats = [...BASE_CATEGORIES];
+  if (apps.some((a) => a.category === "AI") && !cats.includes("AI")) cats.push("AI");
+  return cats;
+}
+
+function isLiveDownload(url) {
+  const res = validateDownloadUrl(url);
+  return res.ok && !res.isPlaceholder;
+}
+
+function getSafeDownloadHref(url) {
+  const res = validateDownloadUrl(url);
+  return res.ok && !res.isPlaceholder ? res.value : "#";
+}
+
+function getShareUrl(app, locationHref) {
+  const check = validateDownloadUrl(app.downloadUrl);
+  if (check.ok && !check.isPlaceholder) return check.value;
+  try {
+    const baseUrl = new URL(String(locationHref || ""));
+    if (baseUrl.protocol === "https:" || baseUrl.protocol === "http:") {
+      baseUrl.hash = "app-" + encodeURIComponent(String(app.id || "app"));
+      return baseUrl.href;
+    }
+  } catch (_) {
+    /* ignore malformed base URL */
+  }
+  return "#app-" + encodeURIComponent(String(app.id || "app"));
+}
+
+function slugifyId(name, existingIds) {
+  const base = String(name || "app").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "app";
+  const taken = new Set(existingIds || []);
+  if (!taken.has(base)) return base;
+  let i = 2;
+  while (taken.has(`${base}-${i}`)) i += 1;
+  return `${base}-${i}`;
+}
+
+function filterApps(apps, category, query) {
+  const normCat = String(category || "All").trim().toLowerCase();
+  const normQuery = String(query || "").trim().toLowerCase();
+  return apps.filter((app) => {
+    if (normCat !== "all" && String(app.category || "").toLowerCase() !== normCat) return false;
+    if (!normQuery) return true;
+    const hay = [app.name, app.tagline, app.description, app.category, app.version, app.size, ...(Array.isArray(app.features) ? app.features : [])].join(" ").toLowerCase();
+    return hay.includes(normQuery);
+  });
+}
+
+function getCategoryCounts(apps, categories) {
+  const counts = {};
+  for (const cat of categories) counts[cat] = filterApps(apps, cat, "").length;
+  return counts;
+}
+
+/* Safe JSON serialization for embedding back inside a <script> tag */
+function safeSerializeJson(data) {
+  return JSON.stringify(data, null, 2)
+    .replace(/</g, "\\u003C")
+    .replace(/>/g, "\\u003E")
+    .replace(/&/g, "\\u0026")
+    .replace(/\u2028/g, "\\u2028")
+    .replace(/\u2029/g, "\\u2029");
+}
+
+function replaceAppsBlock(htmlSource, apps) {
+  const startMarker = "/* __APPS_DATA_START__ */";
+  const endMarker = "/* __APPS_DATA_END__ */";
+  const startIdx = htmlSource.indexOf(startMarker);
+  const endIdx = htmlSource.indexOf(endMarker);
+  if (startIdx === -1 || endIdx === -1 || endIdx <= startIdx) {
+    throw new Error("Could not locate APPS data markers in page source.");
+  }
+  const replacement = `${startMarker}\nlet APPS = ${safeSerializeJson(apps)};\n`;
+  return htmlSource.slice(0, startIdx) + replacement + htmlSource.slice(endIdx);
+}
+
+function parseFeaturesInput(raw) {
+  return String(raw || "")
+    .split(/[,\n]+/)
+    .map((item) => item.trim())
+    .filter(Boolean)
+    .slice(0, 6);
+}
+
+const state = { category: "All", query: "", editingId: null, ownerView: "list", pendingDeleteId: null, ownerDirty: false, syncing: false };
+const tapTracker = { count: 0, timer: null };
+
+const el = {
+  brandTrigger: document.getElementById("brandTrigger"),
+  metaTotal: document.getElementById("metaTotalApps"),
+  metaLive: document.getElementById("metaLiveApps"),
+  syncPill: document.getElementById("syncStatusPill"),
+  refreshBtn: document.getElementById("refreshSyncBtn"),
+  searchInput: document.getElementById("searchInput"),
+  searchClear: document.getElementById("searchClearBtn"),
+  filterBar: document.getElementById("filterBar"),
+  appsGrid: document.getElementById("appsGrid"),
+  catalogStatus: document.getElementById("catalogStatus"),
+  emptyState: document.getElementById("emptyState"),
+  emptyMessage: document.getElementById("emptyMessage"),
+  resetFilters: document.getElementById("resetFiltersBtn"),
+  shareStore: document.getElementById("shareStoreBtn"),
+  dialog: document.getElementById("appDialog"),
+  dialogContent: document.getElementById("dialogContent"),
+  ownerDialog: document.getElementById("ownerDialog"),
+  ownerContent: document.getElementById("ownerContent"),
+  toast: document.getElementById("toast")
+};
+
+function makeEl(tag, attrs, text) {
+  const node = document.createElement(tag);
+  if (attrs) {
+    for (const [key, val] of Object.entries(attrs)) {
+      if (val === undefined || val === null || val === false) continue;
+      node.setAttribute(key, val === true ? "" : String(val));
+    }
+  }
+  if (text !== undefined && text !== null) node.textContent = String(text);
+  return node;
+}
+
+function makeSvg(shapes, className, size, strokeWidth) {
+  const svg = document.createElementNS(SVG_NS, "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("fill", "none");
+  svg.setAttribute("stroke", "currentColor");
+  svg.setAttribute("stroke-width", String(strokeWidth || 2));
+  svg.setAttribute("stroke-linecap", "round");
+  svg.setAttribute("stroke-linejoin", "round");
+  svg.setAttribute("aria-hidden", "true");
+  if (className) svg.setAttribute("class", className);
+  if (size) {
+    svg.setAttribute("width", String(size));
+    svg.setAttribute("height", String(size));
+  }
+  for (const [tag, attrs] of shapes) {
+    const child = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs)) child.setAttribute(k, String(v));
+    svg.appendChild(child);
+  }
+  return svg;
+}
+
+function makeIconBadge(iconKey, appName) {
+  const preset = ICON_PRESETS[iconKey];
+  if (preset) {
+    const box = makeEl("div", { class: "app-icon", "aria-hidden": "true" });
+    box.style.setProperty("--icon-bg", preset.bg);
+    box.style.setProperty("--icon-fg", preset.fg);
+    box.appendChild(makeSvg(preset.shapes, "", null, 1.8));
+    return box;
+  }
+  return makeEl("div", { class: "app-icon", "aria-label": `${appName} icon` }, String(iconKey || "📱").slice(0, 4));
+}
+
+let toastTimer = null;
+function showToast(message) {
+  el.toast.textContent = String(message || "");
+  el.toast.classList.add("is-visible");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.toast.classList.remove("is-visible"), 2600);
+}
+
+function setShareBtnState(btn, copied) {
+  if (!btn) return;
+  btn.classList.toggle("is-copied", copied);
+  btn.replaceChildren(makeSvg(copied ? UI_SHAPES.check : UI_SHAPES.share, "btn-icon", null, copied ? 2.2 : 2), makeEl("span", null, copied ? "Copied" : "Share"));
+}
+
+async function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch (_) {
+      /* fallback below */
+    }
+  }
+  try {
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+    const ok = document.execCommand("copy");
+    document.body.removeChild(area);
+    return ok;
+  } catch (_) {
+    return false;
+  }
+}
+
+async function handleShare(title, text, url, triggerBtn) {
+  if (navigator.share) {
+    try {
+      await navigator.share({ title, text, url });
+      return;
+    } catch (err) {
+      if (err && err.name === "AbortError") return;
+    }
+  }
+  const copied = await copyText(url);
+  if (copied) {
+    showToast(`Link copied for ${title}`);
+    if (triggerBtn && triggerBtn.classList.contains("btn-share")) {
+      setShareBtnState(triggerBtn, true);
+      setTimeout(() => setShareBtnState(triggerBtn, false), 1800);
+    }
+  } else {
+    showToast("Copy blocked by browser.");
+  }
+}
+
+function renderMeta() {
+  const total = APPS.length;
+  const live = APPS.filter((app) => isLiveDownload(app.downloadUrl)).length;
+  el.metaTotal.textContent = `${total} ${total === 1 ? "app" : "apps"}`;
+  el.metaLive.textContent = `${live} ready for download`;
+}
+
+function renderFilters() {
+  const categories = getVisibleCategories(APPS);
+  if (!categories.includes(state.category)) state.category = "All";
+  const counts = getCategoryCounts(APPS, categories);
+  const buttons = categories.map((cat) => {
+    const isActive = state.category === cat;
+    const count = counts[cat];
+    const btn = makeEl("button", {
+      type: "button",
+      class: "filter-btn",
+      "data-category": cat,
+      "aria-label": `${cat} (${count} ${count === 1 ? "app" : "apps"})`,
+      "aria-pressed": String(isActive)
+    });
+    btn.append(document.createTextNode(`${cat} `), makeEl("span", { class: "filter-count", "aria-hidden": "true" }, count));
+    return btn;
+  });
+  el.filterBar.replaceChildren(...buttons);
+}
+
+function buildDownloadControl(app) {
+  const live = isLiveDownload(app.downloadUrl);
+  if (live) {
+    const link = makeEl("a", {
+      class: "btn-download",
+      href: getSafeDownloadHref(app.downloadUrl),
+      target: "_blank",
+      rel: "noopener noreferrer nofollow",
+      download: true,
+      "aria-label": `Download ${app.name} APK`
+    });
+    link.append(makeSvg(UI_SHAPES.download, "btn-icon", null, 2.1), makeEl("span", null, "Download APK"));
+    return link;
+  }
+  const btn = makeEl("button", {
+    type: "button",
+    class: "btn-download is-soon",
+    "data-action": "soon",
+    "data-id": app.id,
+    "aria-label": `${app.name} download coming soon`
+  });
+  btn.append(makeSvg(UI_SHAPES.clock, "btn-icon", null, 2), makeEl("span", null, "Coming Soon"));
+  return btn;
+}
+
+function buildAppCard(app) {
+  const live = isLiveDownload(app.downloadUrl);
+  const card = makeEl("article", { class: "app-card", id: `app-${app.id}`, "data-testid": "app-card" });
+
+  const top = makeEl("div", { class: "card-top" });
+  const heading = makeEl("div", { class: "card-heading" });
+  const titleRow = makeEl("div", { class: "card-title-row" });
+  titleRow.append(
+    makeEl("button", { type: "button", class: "app-title-btn", "data-action": "details", "data-id": app.id }, app.name),
+    makeEl("span", { class: `version-badge${live ? " is-live" : ""}` }, app.version || (live ? "Latest" : "Soon"))
+  );
+  const metaText = app.size ? `${app.category} · ${app.size}` : app.category;
+  heading.append(titleRow, makeEl("p", { class: "card-category" }, metaText));
+  top.append(makeIconBadge(app.icon, app.name), heading);
+
+  const featuresRow = makeEl("div", { class: "features-row", "aria-label": "Key features" });
+  const features = Array.isArray(app.features) ? app.features : [];
+  for (const feat of features.slice(0, 3)) {
+    featuresRow.appendChild(makeEl("span", { class: "feature-chip" }, feat));
+  }
+  const extraCount = Math.max(0, features.length - 3);
+  if (extraCount > 0) {
+    featuresRow.appendChild(makeEl("button", {
+      type: "button",
+      class: "feature-more",
+      "data-action": "details",
+      "data-id": app.id,
+      "aria-label": `Show ${extraCount} more ${extraCount === 1 ? "feature" : "features"} for ${app.name}`
+    }, `+${extraCount} more`));
+  }
+
+  const actions = makeEl("div", { class: "card-actions" });
+  const shareBtn = makeEl("button", {
+    type: "button",
+    class: "btn-share",
+    "data-action": "share",
+    "data-id": app.id,
+    "aria-label": `Share ${app.name} link`
+  });
+  shareBtn.append(makeSvg(UI_SHAPES.share, "btn-icon", null, 2), makeEl("span", null, "Share"));
+  actions.append(buildDownloadControl(app), shareBtn);
+
+  card.append(top, makeEl("p", { class: "app-desc" }, app.tagline), featuresRow, actions);
+  return card;
+}
+
+function renderApps() {
+  const filtered = filterApps(APPS, state.category, state.query);
+  const isDefaultView = state.category === "All" && state.query.trim() === "";
+  el.searchClear.hidden = state.query.length === 0;
+  el.appsGrid.className = "apps-grid";
+  if (filtered.length === 1) el.appsGrid.classList.add("count-1");
+  else if (filtered.length === 2) el.appsGrid.classList.add("count-2");
+
+  if (filtered.length === 0) {
+    el.appsGrid.replaceChildren();
+    el.appsGrid.hidden = true;
+    el.emptyState.hidden = false;
+    el.catalogStatus.textContent = `0 of ${APPS.length} apps`;
+    const queryText = state.query.trim();
+    el.emptyMessage.textContent = queryText
+      ? `No apps match "${queryText}" in ${state.category === "All" ? "any category" : state.category}.`
+      : `No apps listed under ${state.category} yet.`;
+    return;
+  }
+
+  el.appsGrid.hidden = false;
+  el.emptyState.hidden = true;
+  el.appsGrid.replaceChildren(...filtered.map(buildAppCard));
+  el.catalogStatus.textContent = isDefaultView
+    ? `Showing all ${filtered.length} apps`
+    : `Showing ${filtered.length} of ${APPS.length} apps`;
+}
+
+function openDetailsModal(app) {
+  const live = isLiveDownload(app.downloadUrl);
+  const header = makeEl("div", { class: "dialog-header" });
+  const left = makeEl("div", { class: "card-top" });
+  const titleWrap = makeEl("div");
+  const subParts = [app.category, app.version || (live ? "Latest" : "Soon")];
+  if (app.size) subParts.push(app.size);
+  if (app.updatedAt) subParts.push(`Updated ${app.updatedAt}`);
+  titleWrap.append(
+    makeEl("h2", { id: "dialogTitle", class: "dialog-title" }, app.name),
+    makeEl("p", { class: "card-category" }, subParts.join(" · "))
+  );
+  left.append(makeIconBadge(app.icon, app.name), titleWrap);
+  const closeBtn = makeEl("button", { type: "button", class: "dialog-close", "aria-label": "Close app details" });
+  closeBtn.appendChild(makeSvg(UI_SHAPES.close, "", 18, 2));
+  closeBtn.addEventListener("click", () => el.dialog.close());
+  header.append(left, closeBtn);
+
+  const nodes = [header, makeEl("p", { class: "app-desc" }, app.tagline)];
+  if (app.description) {
+    const descBox = makeEl("div");
+    descBox.append(makeEl("p", { class: "dialog-section-label" }, "About & Changelog"), makeEl("p", { class: "dialog-changelog" }, app.description));
+    nodes.push(descBox);
+  }
+
+  const featWrap = makeEl("div");
+  featWrap.appendChild(makeEl("p", { class: "dialog-section-label" }, "Features"));
+  const featList = makeEl("ul", { class: "dialog-features" });
+  for (const f of Array.isArray(app.features) ? app.features : []) featList.appendChild(makeEl("li", null, f));
+  featWrap.appendChild(featList);
+  nodes.push(featWrap);
+
+  nodes.push(makeEl("p", { class: "dialog-note" }, live ? "Verified direct Android APK release over HTTPS." : "Download link is not published yet. Check back soon."));
+
+  const actions = makeEl("div", { class: "card-actions" });
+  const dlControl = live ? buildDownloadControl(app) : makeEl("button", { type: "button", class: "btn-download is-soon" });
+  if (!live) {
+    dlControl.append(makeSvg(UI_SHAPES.clock, "btn-icon", null, 2), makeEl("span", null, "Coming Soon"));
+    dlControl.addEventListener("click", () => showToast(`${app.name} download link is coming soon.`));
+  }
+  const shareBtn = makeEl("button", { type: "button", class: "btn-share" });
+  shareBtn.append(makeSvg(UI_SHAPES.share, "btn-icon", null, 2), makeEl("span", null, "Share"));
+  shareBtn.addEventListener("click", () => handleShare(app.name, app.tagline, getShareUrl(app, window.location.href), shareBtn));
+  actions.append(dlControl, shareBtn);
+  nodes.push(actions);
+
+  el.dialogContent.replaceChildren(...nodes);
+  if (typeof el.dialog.showModal === "function") el.dialog.showModal();
+}
+
+/* =========================================================================
+ * HIDDEN OWNER APP MANAGER (Local Static Builder — Zero External Backend)
+ * Triggered by tapping "Danish Tech Hub" header title 5 times quickly.
+ * ========================================================================= */
+async function exportUpdatedHtml() {
+  let source = "";
+  try {
+    const res = await fetch(window.location.href, { cache: "no-store" });
+    if (res.ok) source = await res.text();
+  } catch (_) {
+    /* fallback to DOM clone below (e.g. file:// offline mode) */
+  }
+  if (!source || !source.includes("/* __APPS_DATA_START__ */")) {
+    const clone = document.documentElement.cloneNode(true);
+    for (const id of ["appsGrid", "filterBar", "dialogContent", "ownerContent"]) {
+      const target = clone.querySelector(`#${id}`);
+      if (target) target.replaceChildren();
+    }
+    clone.querySelectorAll("dialog").forEach((d) => d.removeAttribute("open"));
+    const toastClone = clone.querySelector("#toast");
+    if (toastClone) {
+      toastClone.classList.remove("is-visible");
+      toastClone.textContent = "";
+    }
+    source = `<!doctype html>\n${clone.outerHTML}`;
+  }
+  const updatedHtml = replaceAppsBlock(source, APPS);
+  const blob = new Blob([updatedHtml], { type: "text/html;charset=utf-8" });
+  const blobUrl = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = blobUrl;
+  a.download = "index.html";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(blobUrl), 2500);
+  showToast("Updated index.html downloaded.");
+}
+
+function syncStoreUi() {
+  renderMeta();
+  renderFilters();
+  renderApps();
+}
+
+function renderOwnerPanel() {
+  const header = makeEl("div", { class: "dialog-header" });
+  const titleBox = makeEl("div");
+  titleBox.append(
+    makeEl("h2", { id: "ownerDialogTitle", class: "dialog-title" }, "Owner App Manager"),
+    makeEl("p", { class: "card-category" }, `${APPS.length} ${APPS.length === 1 ? "app" : "apps"} in catalog`)
+  );
+  const closeBtn = makeEl("button", { type: "button", class: "dialog-close", "aria-label": "Close owner manager" });
+  closeBtn.appendChild(makeSvg(UI_SHAPES.close, "", 18, 2));
+  closeBtn.addEventListener("click", () => el.ownerDialog.close());
+  header.append(titleBox, closeBtn);
+
+  const note = makeEl("p", { class: "owner-note" }, "Local static builder — changes preview live here. When done, tap Download Updated index.html and upload it to GitHub Pages.");
+
+  if (state.ownerView === "form") {
+    el.ownerContent.replaceChildren(header, note, buildOwnerForm());
+    return;
+  }
+
+  const toolbar = makeEl("div", { class: "owner-toolbar" });
+  const addBtn = makeEl("button", { type: "button", class: "btn-download" });
+  addBtn.append(makeSvg(UI_SHAPES.plus, "btn-icon", null, 2.2), makeEl("span", null, "Add New App"));
+  addBtn.addEventListener("click", () => {
+    state.editingId = null;
+    state.pendingDeleteId = null;
+    state.ownerView = "form";
+    renderOwnerPanel();
+  });
+
+  const exportBtn = makeEl("button", { type: "button", class: "btn-share" });
+  exportBtn.append(makeSvg(UI_SHAPES.download, "btn-icon", null, 2), makeEl("span", null, "Download Updated index.html"));
+  exportBtn.addEventListener("click", () => {
+    exportUpdatedHtml().catch(() => showToast("Could not export index.html."));
+  });
+
+  const copyJsonBtn = makeEl("button", { type: "button", class: "btn-share" });
+  copyJsonBtn.append(makeSvg(UI_SHAPES.copy, "btn-icon", null, 2), makeEl("span", null, "Copy APPS JSON"));
+  copyJsonBtn.addEventListener("click", async () => {
+    const ok = await copyText(JSON.stringify(APPS, null, 2));
+    showToast(ok ? "APPS JSON copied to clipboard." : "Copy blocked by browser.");
+  });
+
+  toolbar.append(addBtn, exportBtn, copyJsonBtn);
+
+  const list = makeEl("div", { class: "owner-list" });
+  for (const app of APPS) {
+    const row = makeEl("div", { class: "owner-row" });
+    const info = makeEl("div", { class: "owner-row-info" });
+    const text = makeEl("div", { class: "owner-row-text" });
+    const subParts = [app.category, app.version || "Soon"];
+    if (app.size) subParts.push(app.size);
+    subParts.push(isLiveDownload(app.downloadUrl) ? "HTTPS live" : "Placeholder");
+    text.append(makeEl("p", { class: "owner-row-name" }, app.name), makeEl("p", { class: "owner-row-sub" }, subParts.join(" · ")));
+    info.append(makeIconBadge(app.icon, app.name), text);
+
+    const actions = makeEl("div", { class: "owner-row-actions" });
+    const editBtn = makeEl("button", { type: "button", class: "btn-mini", "aria-label": `Edit ${app.name}` }, "Edit");
+    editBtn.addEventListener("click", () => {
+      state.editingId = app.id;
+      state.pendingDeleteId = null;
+      state.ownerView = "form";
+      renderOwnerPanel();
+    });
+
+    const isConfirming = state.pendingDeleteId === app.id;
+    const delBtn = makeEl("button", {
+      type: "button",
+      class: `btn-mini${isConfirming ? " is-danger" : ""}`,
+      "aria-label": isConfirming ? `Confirm delete ${app.name}` : `Delete ${app.name}`
+    }, isConfirming ? "Confirm?" : "Delete");
+    delBtn.addEventListener("click", () => {
+      if (!isConfirming) {
+        state.pendingDeleteId = app.id;
+        renderOwnerPanel();
+        return;
+      }
+      APPS = APPS.filter((item) => item.id !== app.id);
+      state.pendingDeleteId = null;
+      syncStoreUi();
+      renderOwnerPanel();
+      showToast(`Removed ${app.name}. Export index.html to save.`);
+    });
+
+    actions.append(editBtn, delBtn);
+    row.append(info, actions);
+    list.appendChild(row);
+  }
+
+  el.ownerContent.replaceChildren(header, note, toolbar, list);
+}
+
+function buildOwnerForm() {
+  const existing = state.editingId ? APPS.find((item) => item.id === state.editingId) : null;
+  const form = makeEl("form", { class: "owner-form", novalidate: true });
+  const errorBox = makeEl("p", { class: "form-error", role: "alert", hidden: true });
+
+  const makeField = (id, labelText, inputEl, hintText) => {
+    const wrap = makeEl("div", { class: "field" });
+    wrap.append(makeEl("label", { for: id }, labelText), inputEl);
+    if (hintText) wrap.appendChild(makeEl("p", { class: "field-hint" }, hintText));
+    return wrap;
+  };
+
+  const nameIn = makeEl("input", { id: "ownName", type: "text", required: true, maxlength: 60, placeholder: "e.g. CineSync", value: existing ? existing.name : "" });
+  const iconIn = makeEl("input", { id: "ownIcon", type: "text", maxlength: 16, placeholder: "🚀 or cinema/files/chat/luma/ai", value: existing ? existing.icon : "🚀" });
+  const catIn = makeEl("select", { id: "ownCategory" });
+  for (const cat of APP_CATEGORIES) {
+    const opt = makeEl("option", { value: cat }, cat);
+    if ((existing ? existing.category : "Tools") === cat) opt.selected = true;
+    catIn.appendChild(opt);
+  }
+  const versionIn = makeEl("input", { id: "ownVersion", type: "text", maxlength: 24, placeholder: "e.g. v1.2", value: existing ? existing.version : "v1.0" });
+  const sizeIn = makeEl("input", { id: "ownSize", type: "text", maxlength: 20, placeholder: "e.g. 14 MB", value: existing ? (existing.size || "") : "" });
+  const taglineIn = makeEl("input", { id: "ownTagline", type: "text", required: true, maxlength: 120, placeholder: "Short one-line description", value: existing ? existing.tagline : "" });
+  const descIn = makeEl("textarea", { id: "ownDesc", maxlength: 1000, placeholder: "Full description or latest changelog notes (optional)" });
+  descIn.value = existing ? (existing.description || "") : "";
+  const featIn = makeEl("input", { id: "ownFeatures", type: "text", maxlength: 260, placeholder: "Fast UI, Offline Mode, Encrypted Sync", value: existing && Array.isArray(existing.features) ? existing.features.join(", ") : "" });
+  const previewRow = makeEl("div", { class: "features-row", "aria-label": "Feature chip preview" });
+  const renderChipPreview = () => {
+    const chips = parseFeaturesInput(featIn.value);
+    previewRow.replaceChildren(...chips.map((c) => makeEl("span", { class: "feature-chip" }, c)));
+  };
+  featIn.addEventListener("input", renderChipPreview);
+  renderChipPreview();
+
+  const urlIn = makeEl("input", { id: "ownUrl", type: "url", maxlength: 500, placeholder: "https://github.com/.../app.apk or #", value: existing ? existing.downloadUrl : "#" });
+
+  const row1 = makeEl("div", { class: "form-grid cols-2" });
+  row1.append(makeField("ownName", "App Name *", nameIn), makeField("ownIcon", "Icon / Emoji", iconIn, "Paste an emoji or cinema / files / chat / luma / ai"));
+  const row2 = makeEl("div", { class: "form-grid cols-3" });
+  row2.append(makeField("ownCategory", "Category", catIn), makeField("ownVersion", "Version", versionIn), makeField("ownSize", "File Size", sizeIn));
+  const featField = makeField("ownFeatures", "Feature Chips (comma-separated)", featIn, "First 3 show on the card; any extras show in details.");
+  featField.appendChild(previewRow);
+
+  const btnRow = makeEl("div", { class: "card-actions" });
+  const saveBtn = makeEl("button", { type: "submit", class: "btn-download" }, existing ? "Save Changes" : "Add App to Store");
+  const cancelBtn = makeEl("button", { type: "button", class: "btn-share" }, "Back");
+  cancelBtn.addEventListener("click", () => {
+    state.ownerView = "list";
+    state.editingId = null;
+    renderOwnerPanel();
+  });
+  btnRow.append(saveBtn, cancelBtn);
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const name = nameIn.value.trim();
+    const tagline = taglineIn.value.trim();
+    const urlCheck = validateDownloadUrl(urlIn.value);
+    if (!name) {
+      errorBox.hidden = false;
+      errorBox.textContent = "Please enter an app name.";
+      nameIn.focus();
+      return;
+    }
+    if (!tagline) {
+      errorBox.hidden = false;
+      errorBox.textContent = "Please enter a short description.";
+      taglineIn.focus();
+      return;
+    }
+    if (!urlCheck.ok) {
+      errorBox.hidden = false;
+      errorBox.textContent = urlCheck.reason;
+      urlIn.focus();
+      return;
+    }
+    const category = APP_CATEGORIES.includes(catIn.value) ? catIn.value : "Tools";
+    const entry = {
+      id: existing ? existing.id : slugifyId(name, APPS.map((a) => a.id)),
+      repo: existing && existing.repo ? existing.repo : name.replace(/\s+/g, "-"),
+      name,
+      tagline,
+      description: descIn.value.trim(),
+      category,
+      icon: iconIn.value.trim() || "📱",
+      version: versionIn.value.trim() || (urlCheck.isPlaceholder ? "Soon" : "Latest"),
+      size: sizeIn.value.trim(),
+      updatedAt: existing ? (existing.updatedAt || "") : "",
+      features: parseFeaturesInput(featIn.value),
+      downloadUrl: urlCheck.value
+    };
+    state.ownerDirty = true;
+    if (existing) {
+      APPS = APPS.map((item) => (item.id === existing.id ? entry : item));
+    } else {
+      APPS = [entry, ...APPS];
+    }
+    state.ownerView = "list";
+    state.editingId = null;
+    syncStoreUi();
+    renderOwnerPanel();
+    showToast(`${existing ? "Updated" : "Added"} ${entry.name}. Tap Download Updated index.html to publish.`);
+  });
+
+  form.append(
+    errorBox,
+    row1,
+    row2,
+    makeField("ownTagline", "Short Description *", taglineIn),
+    makeField("ownDesc", "Full Description / Changelog", descIn),
+    featField,
+    makeField("ownUrl", "Direct HTTPS APK Download Link", urlIn, "Must start with https:// or use # for Coming Soon."),
+    btnRow
+  );
+  return form;
+}
+
+function openOwnerManager() {
+  state.ownerView = "list";
+  state.editingId = null;
+  state.pendingDeleteId = null;
+  renderOwnerPanel();
+  if (typeof el.ownerDialog.showModal === "function") el.ownerDialog.showModal();
+}
+
+/* Event Wiring */
+el.brandTrigger.addEventListener("click", (event) => {
+  tapTracker.count += 1;
+  clearTimeout(tapTracker.timer);
+  if (tapTracker.count >= 2) event.preventDefault();
+  if (tapTracker.count >= 5) {
+    tapTracker.count = 0;
+    openOwnerManager();
+    return;
+  }
+  tapTracker.timer = setTimeout(() => { tapTracker.count = 0; }, 1600);
+});
+
+el.filterBar.addEventListener("click", (event) => {
+  const btn = event.target.closest("[data-category]");
+  if (!btn) return;
+  state.category = btn.dataset.category;
+  renderFilters();
+  renderApps();
+});
+
+el.searchInput.addEventListener("input", (event) => {
+  state.query = event.target.value;
+  renderApps();
+});
+
+el.searchClear.addEventListener("click", () => {
+  state.query = "";
+  el.searchInput.value = "";
+  el.searchInput.focus();
+  renderApps();
+});
+
+el.resetFilters.addEventListener("click", () => {
+  state.category = "All";
+  state.query = "";
+  el.searchInput.value = "";
+  renderFilters();
+  renderApps();
+  el.searchInput.focus();
+});
+
+el.shareStore.addEventListener("click", () => {
+  let shareHref = "#top";
+  try {
+    const parsed = new URL(window.location.href);
+    if (parsed.protocol === "https:" || parsed.protocol === "http:") shareHref = parsed.href.split("#")[0];
+  } catch (_) {
+    /* ignore */
+  }
+  handleShare("Danish Tech Hub", "Fast, lightweight, and privacy-first custom Android apps by Danish.", shareHref);
+});
+
+el.appsGrid.addEventListener("click", (event) => {
+  const target = event.target.closest("[data-action]");
+  if (!target) return;
+  const app = APPS.find((item) => item.id === target.dataset.id);
+  if (!app) return;
+  const action = target.dataset.action;
+  if (action === "details") openDetailsModal(app);
+  else if (action === "soon") showToast(`${app.name} download link is coming soon.`);
+  else if (action === "share") handleShare(app.name, app.tagline, getShareUrl(app, window.location.href), target);
+});
+
+el.dialog.addEventListener("click", (event) => {
+  if (event.target === el.dialog) el.dialog.close();
+});
+
+el.ownerDialog.addEventListener("click", (event) => {
+  if (event.target === el.ownerDialog) el.ownerDialog.close();
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "/" && document.activeElement !== el.searchInput && !el.dialog.open && !el.ownerDialog.open && !event.ctrlKey && !event.metaKey && !event.altKey) {
+    event.preventDefault();
+    el.searchInput.focus();
+  }
+});
+
+/* GitHub Sync with 10-minute localStorage Cache */
+function setSyncStatus(label, isOffline) {
+  el.syncPill.textContent = label;
+  el.syncPill.classList.toggle("is-offline", Boolean(isOffline));
+}
+
+function readSyncCache() {
+  try {
+    const raw = window.localStorage.getItem(SYNC_CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed.timestamp !== "number" || !Array.isArray(parsed.apps)) return null;
+    const apps = sanitizeCachedApps(parsed.apps);
+    if (!apps) return null;
+    return { timestamp: parsed.timestamp, apps, isFresh: Date.now() - parsed.timestamp < SYNC_TTL_MS };
+  } catch (_) {
+    return null;
+  }
+}
+
+function writeSyncCache(apps) {
+  try {
+    window.localStorage.setItem(SYNC_CACHE_KEY, JSON.stringify({ timestamp: Date.now(), apps }));
+  } catch (_) {
+    /* ignore storage quota / private mode errors */
+  }
+}
+
+async function fetchJsonWithTimeout(url, timeoutMs) {
+  const controller = new AbortController();
+  const id = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetch(url, {
+      headers: { Accept: "application/vnd.github+json" },
+      signal: controller.signal
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return await res.json();
+  } finally {
+    clearTimeout(id);
+  }
+}
+
+async function syncFromGithub(forceRefresh) {
+  if (state.syncing || state.ownerDirty) return;
+  const cached = readSyncCache();
+  if (cached && cached.isFresh && !forceRefresh) {
+    APPS = cached.apps;
+    syncStoreUi();
+    setSyncStatus("Live GitHub Sync", false);
+    return;
+  }
+  if (cached && !forceRefresh) {
+    APPS = cached.apps;
+    syncStoreUi();
+  }
+
+  state.syncing = true;
+  el.refreshBtn.disabled = true;
+  setSyncStatus("Syncing GitHub…", false);
+
+  try {
+    const repos = await fetchJsonWithTimeout(GITHUB_API_REPOS, 8000);
+    if (!Array.isArray(repos)) throw new Error("Invalid repo list");
+    const candidates = repos.filter((r) => r && !r.fork && !r.archived && isSafeRepoName(r.name) && !SKIP_REPOS.has(String(r.name).toLowerCase()));
+
+    const entries = [];
+    for (let i = 0; i < candidates.length; i += 4) {
+      const batch = candidates.slice(i, i + 4);
+      const results = await Promise.allSettled(
+        batch.map(async (repo) => {
+          const relUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${encodeURIComponent(repo.name)}/releases?per_page=1`;
+          const releases = await fetchJsonWithTimeout(relUrl, 7000);
+          return { repo, release: Array.isArray(releases) && releases[0] ? releases[0] : null };
+        })
+      );
+      for (const r of results) {
+        if (r.status === "fulfilled") entries.push(r.value);
+      }
+    }
+
+    if (state.ownerDirty) return;
+    APPS = mergeGithubReleases(DEFAULT_APPS_CLONE, entries);
+    writeSyncCache(APPS);
+    syncStoreUi();
+    setSyncStatus("Live GitHub Sync", false);
+    if (forceRefresh) showToast("Synced latest releases from GitHub.");
+  } catch (_) {
+    setSyncStatus(cached ? "Cached Releases" : "Offline Fallback", true);
+    if (forceRefresh) showToast("Could not reach GitHub — showing cached apps.");
+  } finally {
+    state.syncing = false;
+    el.refreshBtn.disabled = false;
+  }
+}
+
+el.refreshBtn.addEventListener("click", () => {
+  state.ownerDirty = false;
+  syncFromGithub(true);
+});
+
+/* Initial Render + Auto GitHub Sync */
+syncStoreUi();
+syncFromGithub(false);
+</script>
+  </body>
+</html>

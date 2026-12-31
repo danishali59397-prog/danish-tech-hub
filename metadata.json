@@ -1,0 +1,6 @@
+{
+  "name": "Danish Tech Hub",
+  "description": "Fast, lightweight, privacy-first personal Android app store showcasing custom apps by Danish.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
